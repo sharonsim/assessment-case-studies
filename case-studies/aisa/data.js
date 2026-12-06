@@ -140,6 +140,145 @@
         ['About AISA',EX+'/about']]},
       {type:'prose',html:'<ul><li>Assessment taken first-hand (December 2026). Score: 55 out of 100, Developing tier, The Tactician persona. 14-minute conversation, 14 turns.</li><li>Also includes desk research from public pages, methodology page, sample reports, blog posts and the AI Fluency Index.</li><li>The assessment is very new (2026) and the company has no disclosed funding. Claims of framework alignment and scoring reliability are the vendor\'s own and have not been independently verified.</li></ul>'}
     ]}
-    ]
+    ],
+    zh:{
+      product:'AI 流利度评估（AI Fluency Assessment）',
+      summary:'一款对话式 AI 流利度评估工具，通过自适应行为访谈对五个维度进行评分，采用双轨架构，配备独立的评估 AI 和 Claude Opus 校准。',
+      badges:[['对话式评估，非测验：我们的测试用时14分钟'],['免费评估和证书；AI Fluency Map $19；企业定制'],['候选人在评估期间不使用实时 AI 工具',true]],
+      glance:[['供应商术语','AI fluency（AI 流利度）（全程明确使用该术语）'],
+        ['AI 专项内容','五个维度：提示与沟通、批判性思维、技术理解、工作流与应用、安全与责任'],
+        ['实操 AI 使用','无：候选人谈论 AI 使用经历，而非在实时 AI 工具中操作'],
+        ['检验 AI 输出','批判性思维维度包括评估 AI 生成的输出'],
+        ['参与者反馈','有：包含人物画像、维度评分、标准细分、证据引用和个性化成长计划的完整报告；免费'],
+        ['完成时间','20至40分钟']],
+      facts:[['5','个评分维度，11项标准'],['55/100','我们的测试得分（发展中层级，战术家）'],['14分钟','我们的评估时长，14轮对话'],['3,800+','已完成的评估次数'],['免费','评估和证书；付费附加服务起价$19']],
+      compare:{
+        'Who it is for':'评估自身 AI 流利度的个人；对员工 AI 技能进行基准测试的企业团队',
+        'Length':'20至40分钟（自适应对话）',
+        'What it measures':'提示与沟通（23%）、批判性思维（22%）、技术理解（20%）、工作流与应用（25%）、安全与责任（10%）',
+        'Question formats':'与 AI 面试官的自适应对话；无选择题',
+        'AI-specific content':'专门的 AI 流利度评估，涵盖五个维度和11项标准，适用于所有岗位',
+        'Hands-on AI task':'无：候选人在对话中讨论 AI 使用情况，但在评估期间不与实时 AI 工具交互',
+        'Assessment report':'完整报告：AI 人物画像、0至100综合评分、五维度细分、11项标准评分、对话中的证据引用、个性化成长计划',
+        'Feedback to participant':'有：包含人物画像、评分、优势、差距和成长计划的全面免费报告',
+        'Monitoring':'双轨架构中内置完整性标记；声称重测时98%为相同或相邻层级',
+        'Price':'免费评估和证书。AI Fluency Map $19（一次性）。AI Coach $19/月。Master套餐 $49。企业定价另议。'
+      },
+      tabs:[
+      {id:'overview',title:'概述',blocks:[
+        {type:'prose',title:'产品简介',html:'<p>AISA 是一款对话式 AI 流利度评估工具，衡量一个人实际使用 AI 的能力。它不采用选择题，而是进行20至40分钟的自适应行为访谈：对话 AI 询问候选人真实的 AI 使用经历，同时一个独立的评估 AI 在后台根据公开的11项标准、五个维度的评分量表静默打分。</p><p>结果包括 AISA 综合评分（0至100）、AI 人物画像（十种类型之一），以及包含维度细分、证据引用和个性化成长计划的详细报告。评估、报告和 LinkedIn 证书均免费。</p>'},
+        {type:'two',title:'观察',cols:[
+          {title:'包含的内容',items:['公开、可审计的评分量表，包含11项标准和五个加权维度。','对话形式根据角色和深度自适应调整，非固定题库。','免费评估、完整报告和 LinkedIn 证书。','声称与 Anthropic 的 AI Fluency Index 有93%重叠，与美国劳工部 AI 素养框架100%覆盖。','双轨架构将对话与评估分离，以确保客观性。','已完成3,800+次评估，完成率89.5%。']},
+          {title:'不包含的内容',items:['无实操 AI 任务：候选人谈论 AI 使用经历，而非使用实时 AI 工具。','未发布效度系数、信度数据或技术手册。','非常年轻的公司（2026年成立），无已披露的融资。','企业产品尚处早期：团队仪表板已描述但未公开演示。','未发布不利影响数据或公平性审计。']}]},
+        {type:'figure',file:'site/hero.jpg',caption:'AISA 首页：评估以与 AI 面试官的自适应对话形式进行，而非测验。聊天预览展示了候选人交互的对话界面。'},
+        {type:'callout',html:'<b>证据。</b>亲身体验：我们完成了完整评估（得分55/100，发展中层级，战术家人物画像）。以下为评估截图和报告。另有来自 AISA 产品页面、方法论页面、示例报告、博客和 AI Fluency Index 的桌面研究。'}
+      ]},
+      {id:'company',title:'公司',blocks:[
+        {type:'kv',title:'概况',items:[
+          ['成立时间','2026年，英国。'],
+          ['创始人','Ozan Dagdeviren（CEO）。'],
+          ['融资','未披露；无公开宣布的融资轮次。'],
+          ['规模','小型（初创企业；团队规模未公布）。'],
+          ['业务量','已完成3,800+次评估。声称有来自 Google、Apple、Mondelez、Reckitt、纽约州办公室、Cox Communications、Teva UK 的专业人士。'],
+          ['其他产品','AI Fluency Map（$19一次性）、WhatsApp AI Coach（$19/月）、Master套餐（$49）、企业团队评估。']]},
+        {type:'kv',title:'商业模式',items:[
+          ['购买者','个人（免费评估）和企业团队（定制价格）。'],
+          ['购买原因','通过对话式评估对 AI 流利度进行基准测试，比测验更有效（供应商声称）。'],
+          ['收费方式','免费增值模式：评估和证书免费。收入来自 AI Fluency Map、AI Coach 和企业合同。'],
+          ['AI 功能定位','评估本身就是 AI 产品：对话式 AI 面试官配合 AI 评估器和 AI 校准。']]},
+        {type:'prose',title:'雇主信任的原因',html:'<ul><li>公开、可审计的评分量表，包含11项标准和公开记录的评分方法。</li><li>声称与 Anthropic 的 AI Fluency Index（93%）、美国劳工部 AI 素养框架（25项子能力100%覆盖）和 Alan Turing Institute AI Skills for Business（16项技能中的15项）进行了交叉参照。</li><li>UKAI（英国 AI 协会）成员（供应商声称）。</li><li>顾问委员会包括 Mehmet Yalcin（The Guardian）、Andrew Olaleye（Remarkable AI）、Dilan Yamunar（EY）、Basima Tewfik（MIT Sloan）。</li><li>未发布效度系数、同行评审研究或独立审计。</li></ul>'},
+        {type:'timeline',title:'信任建立过程',items:[
+          ['2026','AISA 由 Ozan Dagdeviren 在英国创立。'],
+          ['2026','AI 流利度评估上线（免费，对话形式）。'],
+          ['2026','AI Fluency Index 上线，提供月度基准报告（N = 1,800+）。'],
+          ['2026','企业产品（AISA for Teams）发布。'],
+          ['2026年11月','AI Fluency Index 2026年11月版发布。']]},
+        {type:'kv',title:'组织架构',items:[
+          ['评估科学','方法论在网站上公开发布。顾问委员会包含学术界和行业人士。未列明 I/O 心理学家或心理测量学家。'],
+          ['产品与技术','双轨 AI 架构（对话者+评估者）。Claude Opus 校准。基于行为科学原则（供应商声称）。'],
+          ['商务','个人免费增值模式；企业团队销售。'],
+          ['市场营销与品牌','定位为 AI 测验的可信替代方案。活跃的博客、AI Fluency Index 基准报告、方法论页面。']]},
+        {type:'prose',title:'待解问题',html:'<ul><li>未发布效度系数、信度数据或技术手册。</li><li>未披露融资；一家无融资初创企业免费产品的长期可行性。</li><li>未发布不利影响或公平性数据。</li><li>顾问委员会已列名但其对评估设计的具体贡献未说明。</li></ul>'},
+        {type:'links',title:'公司来源',items:[
+          ['关于 AISA',EX+'/about'],
+          ['方法论',EX+'/methodology'],
+          ['企业版（AISA for Teams）',EX+'/ai-fluency-for-teams']]}
+      ]},
+      {id:'platform',title:'平台',blocks:[
+        {type:'table',title:'五个维度',head:['维度','权重','测量内容'],rows:[
+          ['提示与沟通','23%','向 AI 提供清晰的上下文、约束和示例。跨轮次优化。提示设计、迭代对话、上下文和记忆管理。'],
+          ['批判性思维','22%','评估 AI 输出的准确性、偏见和相关性。来源验证、输出评估、局限性认知。'],
+          ['技术理解','20%','了解 AI 工具的工作原理、能力和局限。工具全景认知、能力边界、集成模式。'],
+          ['工作流与应用','25%','将 AI 应用于实际工作：任务选择、流程整合、输出质量。任务-AI 匹配、流程设计、质量保证。'],
+          ['安全与责任','10%','以合乎道德和安全的方式使用 AI：数据隐私、偏见意识、适当边界。']],
+          note:'每个维度包含两到三项标准（共11项），以1至10分评分并附行为锚点。AISA 综合评分为加权总和，标度为0至100。'},
+        {type:'table',title:'11项标准',head:['维度','标准','维度内权重'],rows:[
+          ['提示与沟通','提示设计','30%'],
+          ['提示与沟通','迭代对话','15%'],
+          ['提示与沟通','上下文和记忆管理','15%'],
+          ['批判性思维','来源验证','30%'],
+          ['批判性思维','输出评估','30%'],
+          ['批判性思维','局限性认知','10%'],
+          ['技术理解','工具全景','25%'],
+          ['技术理解','能力边界','20%'],
+          ['工作流与应用','任务-AI 匹配','30%'],
+          ['工作流与应用','流程整合','30%'],
+          ['安全与责任','适当使用和边界','10%']],
+          note:'权重为维度内百分比。带评分段描述（1至10）的完整量表已在 AISA 网站上发布。'},
+        {type:'figure',file:'site/methodology.jpg',caption:'AISA 方法论页面：评分量表与三个独立框架进行了交叉参照。与 Anthropic 的 AI Fluency Index 有93%重叠，覆盖美国劳工部 AI 素养框架100%的子能力，以及 Alan Turing Institute AI Skills for Business 16项技能中的15项。'},
+        {type:'prose',title:'双轨架构',html:'<p>AISA 将对话与评估分离，以防止单一系统同时提问和评判时产生的偏差。<b>轨道 A</b>（对话者）是候选人看到的友善、自适应 AI：以同级水平进行自然对话，接收评估者的引导但无法访问评分。<b>轨道 B</b>（评估者）在每条消息上静默运行，提取证据并根据量表的行为锚点进行评分。</p><p>第三层即<b>校准通道</b>，使用更强大的模型（Claude Opus）审查完整对话记录并调整逐轮评估者可能出错的评分，为每次调整提供反证。</p>'},
+        {type:'figure',file:'site/scoring.jpg',caption:'AISA 评分方式：三层评分（证据提取、置信度加权聚合、整体校准）以及将对话 AI 与评估 AI 分离的双轨架构。'},
+        {type:'table',title:'评分层级和人物画像',head:['层级','分数范围','示例人物画像'],rows:[
+          ['新兴','0至27','旁观者、尝鲜者'],
+          ['发展中','28至59','复制粘贴者、怀疑者、热衷者'],
+          ['熟练','60至79','战术家'],
+          ['高级','80至91','建造者、指挥者'],
+          ['专家','92至100','先知、架构师']],
+          note:'十种人物画像按平均分放置在钟形曲线上。候选人根据其分数和特征获得一种人物画像。'},
+        {type:'figure',file:'site/persona-curve.jpg',caption:'AISA 首页的人物画像分布钟形曲线，展示从旁观者（新兴）到架构师（专家）的十种 AI 人物画像，按五个层级的平均分排列。'},
+        {type:'figure',file:'site/stats.jpg',caption:'AISA 产品页面的关键数据：自我预测与实际得分之间平均差距19分，重测98%为相同或相邻层级，完成率89.5%，93%基于公认科学，3,000+次评估。'}
+      ]},
+      {id:'questions',title:'样题',blocks:[
+        {type:'prose',title:'对话如何进行',html:'<p>AISA 不使用预设问题。评估是一场自适应对话，AI 面试官询问候选人真实的 AI 使用经历，然后根据回答进行跟进。没有题库、没有选择题、没有固定脚本。</p><p>对话开始前，候选人输入其职位、工作年限、团队规模和行业。AISA 展示三条规则：（1）它会根据你分享的内容进行调整，（2）不允许使用 ChatGPT、Claude 或其他 AI 辅助（AISA 声称能检测到），（3）可以语音或文字作答。</p>'},
+        {type:'figure',file:'site/assess-instructions.jpg',caption:'开始前需了解的三件事：AISA 会根据你分享的内容进行调整、不允许 AI 辅助、可语音或文字作答。'},
+        {type:'figure',file:'site/assess-start.jpg',caption:'评估开始：AISA 以名字问候候选人，询问其在所担任的各个角色中的 AI 使用情况。'},
+        {type:'prose',title:'AISA 在我们评估中提出的问题',html:'<p>在我们以销售主管身份进行的14轮评估中，对话涵盖了：</p><ul><li><b>AI 工具使用：</b>候选人使用哪些工具，用于哪些任务（提案、邮件、报告）。</li><li><b>提示设计：</b>如何构建提示、包含哪些上下文、如何优化输出。</li><li><b>工作流整合：</b>AI 如何融入日常工作，哪些仍手动完成，以及原因。</li><li><b>批判性评估：</b>如何验证 AI 输出、发现错误、决定信任程度。</li><li><b>安全意识：</b>如何处理客户数据、内部知识产权以及向利益相关者说明 AI 局限性。</li></ul>'},
+        {type:'prose',title:'小游戏',html:'<p>对话进行中，AISA 提出了一个小游戏：两封 AI 生成的跟进邮件（输出 A 和输出 B），为演示后的潜在客户撰写。候选人需选择更好的一封并解释原因。输出 A 简短而笼统；输出 B 具体、引用了演示中的细节，并以明确的下一步结尾。</p>'},
+        {type:'gallery',title:'小游戏：比较两个 AI 输出',items:[
+          {file:'site/assess-minigame-a.jpg',caption:'输出 A：一封简短、笼统的跟进邮件，没有具体引用演示内容。'},
+          {file:'site/assess-minigame-b.jpg',caption:'输出 B：一封详细的跟进邮件，包含具体引用和明确的下一步。'}],limit:2},
+        {type:'prose',title:'玻璃杯填充进度机制',html:'<p>评估使用一个进度指示器，分三个阶段填充：继续聊天、继续加油和报告就绪。对话会持续到评估器收集了足够的证据以给出可靠评分。在我们的测试中，这花了14轮和14分钟。然后 AISA 提出可以结束或继续进行更深入的分析。</p>'},
+        {type:'figure',file:'site/assess-wrap.jpg',caption:'评估结束：AISA 确认报告已准备好，邀请候选人结束会话。'}
+      ]},
+      {id:'report',title:'评估报告',blocks:[
+        {type:'prose',title:'候选人收到什么',html:'<p>每位候选人在完成评估后立即收到一份全面、免费的报告。在我们的测试中，报告在结束会话后两分钟内出现，包括：</p><ul><li><b>AI 人物画像：</b>十种类型之一，附描述（我们获得"战术家：用 AI 快速可靠地完成工作"）。</li><li><b>AISA 综合评分：</b>0至100分，附层级标签和百分位排名。我们的：55/100，发展中层级，位于所有受评者前37%。</li><li><b>五维度细分：</b>每个维度附子标准评分。我们的：提示与沟通55、批判性思维62、技术理解28、工作流与应用51、安全与责任57。</li><li><b>证据引用：</b>对话中的原文引用，论证每项标准的评分，附对话轮次编号。</li><li><b>AISA 证书：</b>可分享的资质证明，附可验证页面，有效期12个月。包含邮件签名徽章。</li><li><b>排行榜排名：</b>在所有候选人中的位次（我们为第627名）。</li></ul>'},
+        {type:'figure',file:'site/report-score.jpg',caption:'我们的评估结果：AISA 评分55/100（发展中层级），位于所有受评者前37%。预测分63，实际略低。'},
+        {type:'figure',file:'site/report-persona-new.jpg',caption:'AI 人物画像结果："战术家"，标语"用 AI 快速可靠地完成工作"。包含 LinkedIn 分享和推荐选项。'},
+        {type:'figure',file:'site/report-breakdown-new.jpg',caption:'五维度细分蛇形图：提示与沟通55、批判性思维62、技术理解28、工作流与应用51、安全与责任57。每个维度可展开。'},
+        {type:'figure',file:'site/report-criteria.jpg',caption:'展开的提示与沟通维度：三项子标准（提示设计66%、迭代对话45%、上下文和记忆管理45%），附高分表现描述和对话中的原文证据引用。'},
+        {type:'prose',title:'雇主收到什么（企业版）',html:'<p>企业产品（AISA for Teams）增加了团队仪表板，包括：</p><ul><li><b>团队级分析：</b>团队平均分、维度细分和技能差距热力图。</li><li><b>基准对比：</b>团队评分与 AISA AI Fluency Index 全球基准对比。</li><li><b>个人报告：</b>与候选人报告相同，可选择雇主访问。</li></ul>'},
+        {type:'callout',html:'<b>缺口。</b>企业仪表板在产品页面有描述，但无公开截图或演示可用。仅凭桌面研究无法验证团队级报告功能。'},
+        {type:'prose',title:'评分方法论',html:'<p>三层评分，每层增加可靠性：</p><ol><li><b>证据提取：</b>轨道 B 根据量表对每条候选人消息评分，提取原文引用并附置信度。证据分为已展示、已描述或已管理。</li><li><b>置信度加权聚合：</b>每项标准的多条证据按置信度（高、中、低）混合加权。峰值表现与持续表现一同加权。</li><li><b>整体校准：</b>Claude Opus 审查完整对话记录并调整评分，为每次调整提供反证。</li></ol><p>每项标准以1至10分评分，附行为锚点。综合评分为加权总和，标度为0至100。</p>'},
+        {type:'prose',title:'报告附加功能',html:'<p>报告还提供：</p><ul><li><b>Reveal Flow：</b>展示完整的对话和评估流程。</li><li><b>AI Fluency Map（$19）：</b>个性化深度分析，附学习计划和逐日行动项。</li><li><b>AI Coach（$19/月）：</b>基于评估对话定制的 WhatsApp 每日课程。</li><li><b>评分推理：</b>展示11项标准如何在29条证据项中被评分。</li><li><b>完整记录：</b>完整的对话（我们的为29条消息，14轮）。</li></ul>'}
+      ]},
+      {id:'takeaways',title:'讨论要点',blocks:[
+        {type:'two',title:'供团队权衡',cols:[
+          {title:'此处看到的思路',items:['对话形式根据每位候选人的角色和深度进行自适应调整，避免过时题库。','公开、可审计的评分量表，包含11项标准和行为锚点：在该品类中透明度异常高。','双轨架构将对话与评估分离，是评估客观性的一种新方法。','免费评估配全面反馈：在所有已评审供应商中最详细的候选人报告。','声称与三个独立框架对齐（Anthropic、美国劳工部、Alan Turing Institute）。','AI Fluency Index 提供持续的基准数据（平均分48/100，N = 1,800+）。']},
+          {title:'待讨论的问题',items:['无实操 AI 任务：谈论 AI 使用是否与实际操作衡量的是同一件事？','未发布效度系数、信度数据或技术手册。公开的量表能弥补多少？','非常年轻的无融资初创企业。依赖一个可能无法持续的产品风险有多大？','框架对齐声称为自我报告；无独立审计或同行评审。','未发布不利影响或公平性数据。']}]}
+      ]},
+      {id:'sources',title:'来源',blocks:[
+        {type:'links',items:[
+          ['AISA 首页',EX+'/'],
+          ['方法论',EX+'/methodology'],
+          ['示例评估报告',EX+'/sample-report'],
+          ['AI Fluency Index',EX+'/ai-fluency-index'],
+          ['AISA for Teams（企业版）',EX+'/ai-fluency-for-teams'],
+          ['博客：AI literacy 与 AI fluency',EX+'/blog/ai-literacy-test'],
+          ['公开量表',EX+'/rubric'],
+          ['关于 AISA',EX+'/about']]},
+        {type:'prose',html:'<ul><li>评估为亲身体验（2026年12月）。得分：55/100，发展中层级，战术家人物画像。14分钟对话，14轮。</li><li>另包括来自公开页面、方法论页面、示例报告、博客文章和 AI Fluency Index 的桌面研究。</li><li>该评估非常新（2026年），公司无已披露融资。框架对齐和评分可靠性的声称为供应商自述，未经独立验证。</li></ul>'}
+      ]}
+      ]
+    }
   };
 })();

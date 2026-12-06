@@ -117,6 +117,121 @@
         ['2026 Human Capital Trends Study','https://aon.mediaroom.com/2026-04-28-Nearly-90-percent-of-companies-believe-people-will-determine-AI-success,-but-far-fewer-are-investing-in-related-people-strategies,-Inaugural-Aon-Study-Finds']]},
       {type:'prose',html:ul(['No public Aon page, video or YouTube demo shows the AI assessment itself; the flyer and our trial run are the evidence.','The names "AI Literacy Report" and the five areas come from the flyer. Question counts by kind are our own tally from one run.'])}
     ]}
-    ]
+    ],
+    zh:{
+      product:'AI Readiness and Potential（AI 就绪度与潜力，试用版）',
+      summary:'两个不计时部分：50 对关于学习意愿的陈述，以及 50 道关于 AI 知识、判断和经验的问题。',
+      badges:[['我们通过 Aon 的试用链接完成了两个部分'],['Aon 将该产品描述为开发中',true],['包含我们自己运行后获得的报告']],
+      glance:[['供应商术语','AI readiness（AI 就绪度）；试用版名为 AI Literacy Assessment Suite'],
+        ['AI 专项内容','50 道题：AI 知识、职场情境和自评'],
+        ['动手使用 AI','无：两个部分均未使用 AI 工具'],
+        ['检验 AI 输出','在情境题和自评中有提问，但无实操'],
+        ['参与者反馈','六页报告：每个 AI 领域的五级水平，附学习资源'],
+        ['完成时间','标注约 38 分钟（13 + 25）；不限时']],
+      facts:[['50','对关于学习方式的陈述'],['50','道 AI 题目'],['13 + 25 分钟','试用版标注时间'],['5','个 AI 知识领域'],['0','道使用 AI 工具的任务']],
+      compare:{
+        'Who it is for':'雇主检测候选人和在职员工的 AI 就绪度',
+        'Length':'试用版标注约 38 分钟：行为部分 13 分钟，AI 部分 25 分钟。两部分均不限时',
+        'What it measures':'学习敏捷度、成长型思维和敏捷型思维；以及五个领域的 AI 知识',
+        'Question formats':'六级同意量表的陈述对；多选知识题、职场情境题和自评',
+        'AI-specific content':'AI 概念理解、实际应用、批判性思维与伦理、数据素养、沟通与协作',
+        'Hands-on AI task':'无',
+        'Assessment report':'六页 AI Readiness Feedback Report 给参与者；按业务单元的分组报告（宣传页）',
+        'Feedback to participant':'有：六项学习行为的文字反馈、五个 AI 领域的五级水平评估以及学习资源',
+        'Monitoring':'试用版无监控；Aon 平台可选远程监控',
+        'Price':'未公布'
+      },
+      tabs:[
+      {id:'overview',title:'概述',blocks:[
+        {type:'prose',title:'产品简介',html:'<p>Aon 的宣传页称其正在"开发一套解决方案"，以展示员工对 AI 的就绪程度。它将 Aon 性格问卷（ADEPT-15）的简版与一项新的 AI 知识测试结合。我们参加的试用版称其为"AI Literacy Assessment Suite"；Aon 还使用"AI Readiness Assessment"这一名称。目前没有公开的产品页面。</p>'},
+        {type:'callout',html:'<b>我们于 2026 年 11 月完成。</b>两个部分均通过 Aon 的试用链接完成。答案仅为推进界面而输入，因此报告中的分数不代表真实人员。'},
+        {type:'figure',file:'flyer/model.jpg',caption:'Aon 的模型：行为（使用 AI 的兴趣和意愿）加上知识与意识（对 AI 的理解）。来自 Aon 的宣传页。'},
+        {type:'table',title:'两个部分',head:['部分','测量内容','我们看到的','时间'],rows:[
+          ['Learning Agility（学习敏捷度，行为部分）','评估一个人如何对待学习和应用 AI 等新技能','10 页共 50 对陈述，来自 ADEPT-15 简版。均未提及 AI','标注 13 分钟；不限时'],
+          ['AI Awareness Assessment（AI 意识评估）','理解、使用和批判性评估 AI 的能力','50 道题：知识题、职场情境题和自评','标注 25 分钟；不限时']]},
+        {type:'two',title:'观察',cols:[
+          {title:'包含的内容',items:['行为部分和 AI 部分，合并报告。','三种 AI 题型：知识题、职场情境题和自评。','评分题前有三道不计分的练习题。','为个人提供附带学习资源的报告。','可比较业务单元的分组报告（宣传页）。']},
+          {title:'未包含的内容',items:['没有使用 AI 工具的任务；已在试用中确认。','结束时屏幕上不显示分数或反馈；结果仅在报告中呈现。','试用版无计时器、摄像头或身份验证。','AI 测试无已发布的效度证据。','无公开价格或发布日期。']}]}
+      ]},
+      {id:'company',title:'公司',blocks:[
+        {type:'kv',title:'概况',items:[['成立','评估业务始于 cut-e，2002 年在汉堡创立；Aon 于 2017 年 5 月收购。'],['所有者','Aon plc，总部都柏林：2025 年营收 172 亿美元，约 60,000 名员工，覆盖 120 多个国家。'],['所属部门','Aon 人力资本业务部，Talent Solutions 下。'],['规模','每年在 90 个国家以 40 多种语言完成 3000 万次以上评估（供应商数据）。'],['其他产品','用于招聘和发展的性格、能力和情境测试；旗舰性格工具为 ADEPT-15。']]},
+        {type:'kv',title:'商业模式',items:[['购买者','大型雇主，用于招聘和培养在职员工。买家为人力资源、人才和学习负责人。'],['购买原因','降低预筛选成本、减少面试次数、加快招聘速度（供应商声称）。AI 方面：了解员工就绪度和培训重点。'],['收费方式','AI 解决方案价格未公布。在挪威，Aon 按候选人预付费单位销售（最少 25 个），12 个月许可证；金额未公开。'],['销售方式','通过 Aon 的区域评估负责人和顾问，以及经销商和用户付费认证课程。']]},
+        {type:'prose',title:'雇主信任的原因',html:'<ul><li>Aon 的品牌和与大型雇主的咨询关系。</li><li>ADEPT-15 获得 2016 年工业与组织心理学学会 M. Scott Myers 奖，并在 Buros Mental Measurements Yearbook 中有评论。</li><li>ISO 27001 安全认证；2023 年在挪威获 DNV 认证。</li><li>"500 多位评估专家同事"（供应商声明）。客户包括 easyJet、Deloitte 和 Siemens。</li><li>一个反面事例：2024 年 5 月，ACLU 就 ADEPT-15 的"无偏见"营销向美国联邦贸易委员会提出投诉，结果未查到。</li></ul>'},
+        {type:'timeline',title:'信任建立历程',items:[['2002','cut-e 在汉堡成立，定位为在线评估公司。'],['2016','ADEPT-15 团队获得应用研究专业奖项。'],['2017','Aon 收购 cut-e（当时 250 多名员工，每年 1200 万次评估）。'],['2018','ISO 27001 认证续期。'],['2025','Aon 文章（7 月）介绍新的 AI 素养评估。'],['2026','AI 就绪度评估作为试用套件提供；未发现正式发布公告。']]},
+        {type:'kv',title:'组织架构',items:[['评估科学','Aon 评估实践部门的商业心理学家。ADEPT-15 由 Aon 心理学家（Boyce、Caputo、Conway、Capman）开发。'],['产品','Marius Grindeman，EMEA 评估解决方案产品战略负责人。'],['商务','区域评估负责人：John McLaughlin（EMEA，兼首席商务官）、Melissa Champine（北美）、Charlotte Schaller（英国）。'],['营销与品牌','思想领导力文章、"On Aon"播客、年度研究如 2026 Human Capital Trends Study、网络研讨会和会议。'],['营销负责人','评估业务的营销负责人未查到。']]},
+        {type:'prose',title:'待解问题',html:'<ul><li>AI 解决方案是已发布、试点中还是仍在开发？Aon 的宣传页称"正在开发"。</li><li>Aon 对此使用多个名称：AI Readiness、AI Literacy and Fluency、AI Awareness、AI Literacy Assessment Suite。</li><li>AI 知识测试无已发布的效度证据或技术手册。</li></ul>'},
+        {type:'links',title:'公司来源',items:[['Aon 收购 cut-e（2017）','https://www.consultancy.uk/news/13493/aon-acquires-psychometric-and-advisory-firm-cut-e'],['Aon 2025 年度报告','https://www.sec.gov/Archives/edgar/data/315293/000162828026008116/aon-20251231.htm'],['Aon 人才评估产品','https://www.aon.com/en/capabilities/talent-and-rewards/talent-assessment-products-and-tools'],['ADEPT-15 评论（Buros）','https://marketplace.unl.edu/buros/test-reviews/alphabetical-list/adaptive-employee-personality-test.html'],['定价模式，Aon 挪威','https://aonassessment.deskpro.com/en-US/kb/articles/var-prismodell'],['ACLU 投诉（2024）','https://www.aclu.org/press-releases/aclu-files-ftc-complaint-against-major-hiring-technology-vendor-for-deceptively-marketing-online-hiring-tests-as-bias-free']]}
+      ]},
+      {id:'platform',title:'平台',blocks:[
+        {type:'steps',title:'参与者看到的界面',intro:'来自我们试用的截图。',items:[
+          {file:'trial/la-instructions.jpg',title:'第一部分说明',text:'四条简短规则：评估工作行为，选择更认同的陈述，时间不限，避免中断。'},
+          {file:'trial/la-tutorial.jpg',title:'教程和练习对',text:'动画演示如何在两个陈述之间选择一个点。正式开始前有一道练习。'},
+          {file:'trial/ai-intro.jpg',title:'第二部分介绍',text:'说明测试询问 AI 的知识和经验，并提供不计分的练习题。'},
+          {file:'trial/ai-rules.jpg',title:'评分题前的规则',text:'50 道题，不限时，"大多数人在 30 分钟内完成"。答过后不能返回。'},
+          {file:'trial/ai-complete.jpg',title:'结束界面',text:'确认答案已保存。屏幕上不显示分数或反馈。'}]},
+        {type:'prose',title:'试用流程',html:'<ul><li>Aon 宣传页中的链接打开后依次是隐私声明、"关于您"表单和可选的背景问题。我们已填写；此处不展示。</li><li>"Activity Hub"列出两个部分及标注时间：Learning Agility 13 分钟，AI Awareness Assessment 25 分钟。完成第一部分后第二部分解锁。</li><li>AI 部分每屏一题，行为部分每页五对陈述，均有进度计数器。</li><li>试用版无计时器、摄像头或身份验证。</li><li>完成两部分后出现简短的可选反馈调查，报告在"Reports"中可用。</li><li>Aon 平台一般支持 40 多种语言、可选远程监控，以及雇主安排的额外时间等调整。</li></ul>'}
+      ]},
+      {id:'questions',title:'样题',blocks:[
+        {type:'prose',title:'第一部分：Learning Agility（学习敏捷度，行为）',html:'<p>十页各五对陈述，共 50 对。每对陈述中选择六个点之一，从"强烈同意"左侧陈述到"强烈同意"右侧陈述。陈述涉及工作习惯：完成任务、尝试新方法、好奇心、应对挫折和职业抱负。均未提及 AI。</p>'},
+        {type:'figure',file:'trial/la-pairs.jpg',caption:'行为问卷第一页，尚未选择答案。'},
+        {type:'table',title:'三种行为',intro:'定义来自 Aon 的分组报告预览。',note:'参与者报告使用六个不同的行为名称；见评估报告标签页。',head:['行为','含义'],rows:[
+          ['Learning agility（学习敏捷度）','一个人学习和适应新理念和新技术的意愿'],
+          ['Growth mindset（成长型思维）','相信通过努力和学习可以提升自己的技能'],
+          ['Agile mindset（敏捷型思维）','愿意拥抱变化并快速应对新发展']]},
+        {type:'table',title:'第二部分：AI Awareness Assessment（AI 意识评估）',intro:'50 道题混合排列。题数为我们根据一次测试的统计；Aon 未公布。',head:['类型','数量','形式','主题（我们的总结）'],rows:[
+          ['AI 知识','18','五选一最佳答案','什么是 AI、机器学习类型、数据偏差、改进提示词、伦理问题'],
+          ['职场情境','12','四选一最合理行动','AI 初稿后的下一步、未经同意使用客户数据、AI 系统出现偏差'],
+          ['自评','20','五级量表','使用 AI 和检查其输出的频率、编写提示词的信心、对伦理的看法']]},
+        {type:'steps',title:'三道练习题',intro:'在评分题前展示，每种类型各一道。',items:[
+          {file:'trial/example-1.jpg',title:'知识题',text:'一道定义类问题，五个选项。'},
+          {file:'trial/example-2.jpg',title:'自评',text:'该人在工作中使用 AI 的频率，五级量表。'},
+          {file:'trial/example-3.jpg',title:'职场情境',text:'要求评估一个新的 AI 排程工具：最合理的第一步是什么？四个选项。'}]},
+        {type:'gallery',variant:'wide',title:'知识题',limit:3,items:[q(15,'改进 AI 不完整的回答'),q(19,'为 AI 工具提供上下文'),q(4,'个性化推荐的伦理风险'),q(5,'什么是 AI'),q(10,'AI 如何辅助学习'),q(16,'强化学习'),q(18,'算法透明度'),q(21,'有偏差的训练数据'),q(23,'预测准确性的要素'),q(24,'针对单一任务的 AI'),q(25,'AI 对生产力的局限'),q(35,'监督学习'),q(38,'机器学习与固定规则'),q(39,'自然语言处理'),q(44,'AI 在决策中的作用'),q(46,'AI 翻译的优势'),q(47,'训练数据与测试数据'),q(49,'面部识别的顾虑')]},
+        {type:'gallery',variant:'wide',title:'职场情境',limit:3,items:[q(1,'AI 初稿后的下一步'),q(20,'未经同意收集客户数据'),q(43,'仅依赖 AI 制定策略'),q(6,'判断 AI 写作工具的价值'),q(9,'减少常规沟通工作'),q(14,'AI 系统出现偏差'),q(22,'更快的客户服务'),q(27,'共享文档的版本混乱'),q(28,'训练客户数据前应问什么'),q(37,'训练数据的公平性'),q(40,'团队士气下降'),q(41,'AI 模型表现不佳')]},
+        {type:'gallery',variant:'wide',title:'自评',limit:3,items:[q(7,'检查 AI 输出的频率'),q(42,'编写提示词的信心'),q(31,'在项目中考虑伦理'),q(2,'日常生活中使用 AI'),q(3,'解释 AI 概念的信心'),q(8,'与他人协作完成 AI 任务'),q(11,'学习新 AI 工具的兴趣'),q(12,'对 AI 参与决策的看法'),q(13,'解释数据准确性的信心'),q(17,'过去一年的 AI 学习活动'),q(26,'每天使用 AI 的时间'),q(29,'检查 AI 数据的频率'),q(30,'关注 AI 新闻的程度'),q(32,'发现 AI 可改进的任务'),q(33,'阅读 AI 报告中的图表'),q(34,'判断数据质量的信心'),q(36,'过去一年的 AI 项目'),q(45,'对 AI 概念的熟悉度'),q(48,'当前或过去职位中使用 AI'),q(50,'典型一周中使用 AI')]},
+        {type:'chips',title:'五个知识领域',note:'来自 Aon 的宣传页。测试中不显示问题属于哪个领域。',items:[['AI 概念理解'],['AI 实际应用'],['批判性思维与伦理'],['数据素养'],['沟通与协作']]},
+        {type:'callout',html:'<b>在试用中观察到。</b>部分知识题使用了监督学习、强化学习、训练数据与测试数据等术语。没有题目要求编写提示词或使用 AI 工具。'}
+      ]},
+      {id:'report',title:'评估报告',blocks:[
+        {type:'callout',html:'<b>来自我们的运行。</b>答案仅为推进界面而输入，因此显示的级别不代表真实人员。参与者姓名已移除。'},
+        {type:'table',title:'AI Readiness Feedback Report',intro:'PDF 格式，含封面和六页。两个部分完成后在 hub 中解锁；此前屏幕上不显示任何内容。',head:['章节','内容'],rows:[
+          ['引言','说明两个部分，并指出报告仅基于本人的回答'],
+          ['Learning Agility（学习敏捷度）','整体概述，然后是六种行为的文字描述：灵活性、概念性、精通性、抱负、积极性和意识。每种附一条建议'],
+          ['AI Awareness 整体','五级进度条上的级别（我们显示为第 5 级"高"）以及正确回答比例的说明'],
+          ['AI Awareness 五个领域','每个领域的五级进度条、一句话说明和三个学习资源（如演讲、课程、书籍和播客）'],
+          ['结论','四条通用学习习惯，如直接尝试 AI 工具、与同事分享所学']]},
+        {type:'figure',file:'report/p4.jpg',caption:'AI Awareness：整体级别和前两个领域，各附三个学习资源。来自我们的运行。'},
+        {type:'gallery',variant:'doc',title:'其他页面',limit:4,items:[
+          {file:'report/p2.jpg',label:'Learning Agility：整体和四种行为'},
+          {file:'report/p5.jpg',label:'AI Awareness：另外三个领域'},
+          {file:'report/p6.jpg',label:'结论'},
+          {file:'report/p1.jpg',label:'引言'},
+          {file:'report/p3.jpg',label:'Learning Agility：另外两种行为'},
+          {file:'report/cover.jpg',label:'封面（姓名已移除）'}]},
+        {type:'prose',title:'我们在报告中注意到的',html:'<ul><li>Learning Agility 仅以文字报告。AI Awareness 使用五级水平。没有百分比或原始分数。</li><li>没有单一的"AI 就绪度"综合得分。</li><li>报告中的六种行为名称与 Aon 宣传页中的三种不同。</li><li>报告说 AI 级别反映"正确回答"的问题。未说明 20 道自评题如何计分。</li><li>所有学习资源均来自 Aon 外部：演讲、在线课程、书籍、播客和文章。</li><li>我们的运行在每个领域均显示第 5 级，因此未看到较低级别的措辞。</li></ul>'},
+        {type:'figure',title:'分组报告',file:'flyer/aggregate-report.jpg',caption:'来自 Aon 宣传页的预览：每个知识领域的平均正确率、按业务单元的相同拆分，以及行为分数在人群中的分布。'},
+        {type:'prose',title:'相关公开声明',html:'<ul><li>Aon 太平洋区表示其 AI Readiness Assessment "按实际就绪程度对员工进行分组"。在其澳大利亚员工中，19% 被评为"AI Champions"。</li><li>Aon 的学习部门将交付成果列为：评估、员工分群、就绪度仪表盘和高管洞察。</li><li>在 Aon 平台上，结果通常发送给雇主，由雇主将反馈报告转交给个人。</li></ul>'},
+        {type:'callout',html:'<b>未查到。</b>四个较低级别的名称、自评如何计入级别，以及真实的分组报告。'}
+      ]},
+      {id:'takeaways',title:'讨论要点',blocks:[
+        {type:'two',title:'供团队权衡',cols:[
+          {title:'此处看到的思路',items:['在 40 分钟内将"学习意愿"与"AI 知识水平"配对评估。','在一套 50 道题的测试中混合知识题、情境题和自评。','关于工作中第一步和判断力的情境题。','评分题前提供每种类型的练习题。','参与者报告中每个 AI 领域附三个外部学习资源。','可比较业务单元的分组报告。']},
+          {title:'待讨论的问题',items:['仅有知识测试是否足够，还是应该让人们展示使用工具的能力？','自评占 50 道 AI 题中的 20 道：自报告的使用情况和信心应如何计分？','针对非技术员工的测试中应包含多少机器学习术语？','行为和知识应合为一个分数还是分开？','哪个术语最适合这个产品：readiness（就绪度）、fluency（流利度）还是 literacy（素养）？']}]}
+      ]},
+      {id:'sources',title:'来源',blocks:[
+        {type:'links',items:[
+          ['Aon 试用：AI Literacy Assessment Suite','https://maptq.com/homehub/','我们于 2026 年 11 月完成；需要 Aon 宣传页中的链接；所有截图和我们的报告 PDF 在 case-studies/aon 中'],
+          ['Aon 宣传页：AI Readiness Solution 概览（在 case-studies/aon 中）','https://www.aon.com/en/capabilities/talent-and-rewards/talent-assessment-products-and-tools','两页，来自 Aon'],
+          ['Aon：AI 和员工技能（2025 年 7 月）','https://www.aon.com/en/insights/articles/ai-and-workforce-skills-who-should-act-and-why-now'],
+          ['Aon 太平洋区：从变革疲劳到变革能力','https://aoninsights.com.au/from-change-fatigue-to-change-capability/'],
+          ['Aon Learning Center：AI Workforce Academy','https://www.aonlearningcenter.com/bespoke-solutions/ai-workforce-academy'],
+          ['Aon：准备在线评估','https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment'],
+          ['ADEPT-15 候选人视频（1:36）','https://players.brightcove.net/1509269527/default_default/index.html?videoId=6330365378112'],
+          ['ADEPT-15 概览，Aon 英国','https://www.aon.com/unitedkingdom/trp/talent-tools/adept'],
+          ['2026 Human Capital Trends Study','https://aon.mediaroom.com/2026-04-28-Nearly-90-percent-of-companies-believe-people-will-determine-AI-success,-but-far-fewer-are-investing-in-related-people-strategies,-Inaugural-Aon-Study-Finds']]},
+        {type:'prose',html:'<ul><li>没有公开的 Aon 页面、视频或 YouTube 演示展示 AI 评估本身；宣传页和我们的试用运行是证据。</li><li>"AI Literacy Report"的名称和五个领域来自宣传页。各类型的题目数量是我们根据一次测试的统计。</li></ul>'}
+      ]}
+      ]
+    }
   };
 })();

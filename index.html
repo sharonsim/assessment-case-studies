@@ -181,18 +181,22 @@ tbody th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);min
 .fw-gaps li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .fw-gaps li:first-child{border-top:0}
 @media (max-width:520px){.hm table{font-size:11px} .hm th,.hm td{padding:5px 4px} .fw-bar{grid-template-columns:1fr auto;font-size:12px} .fw-bar .track{grid-column:1/-1;order:3}}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{font:500 13px var(--body);padding:5px 12px;border:0;cursor:pointer;background:none;color:var(--muted)}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-block:18px}
 @media (max-width:520px){.sc li,.vendor .sc li{grid-template-columns:1fr;gap:2px}}
 @media (max-width:520px){.bar-row{grid-template-columns:1fr auto}.bar-row .track{grid-column:1/-1;order:3}}
 </style>
 
 <div class="bar"><div class="wrap">
-  <a class="brand" href="#overview"><small>Internal review · confidential</small>Assessment Case Studies</a>
+  <a class="brand" id="brand" href="#overview"><small>Internal review · confidential</small>Assessment Case Studies</a>
   <nav class="nav" id="nav" aria-label="Case studies"></nav>
+  <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
 </div></div>
 <div id="hero"></div>
 <div class="wrap"><main id="app"></main>
-<footer>Scope: AI readiness, AI literacy, AI fluency and AI proficiency assessments for non-technical roles. Descriptive only; evaluation is left to the review team. Vendor screens and reports belong to their owners and are shown for internal evaluation only.</footer></div>
+<footer id="footer">Scope: AI readiness, AI literacy, AI fluency and AI proficiency assessments for non-technical roles. Descriptive only; evaluation is left to the review team. Vendor screens and reports belong to their owners and are shown for internal evaluation only.</footer></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="ctl"><button id="lbPrev" type="button">Previous</button><button id="lbClose" type="button">Close</button><button id="lbNext" type="button">Next</button></div>
   <div class="stage"><img id="lbImg" alt=""></div><p id="lbCap"></p>
@@ -220,12 +224,90 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   var cases=Object.keys(C).map(function(s){return C[s]}).sort(function(a,b){return (a.order||99)-(b.order||99)||a.name.localeCompare(b.name)});
   var h=function(t,a,k){var e=document.createElement(t);if(a)for(var x in a){if(x==='html')e.innerHTML=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){if(c)e.appendChild(c)});return e};
   var mem={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var curLang=mem.get('lang')||'en';
+  var LANG={en:{
+    confidential:'Internal review · confidential',title:'Assessment Case Studies',
+    allVendors:'All vendors',framework:'Framework',jumpLabel:'Go to a case study',
+    eyebrow:'Competitor research',
+    heroTitle:'AI readiness, literacy, fluency and proficiency assessments for non-technical roles',
+    heroLead:'One market case study per vendor, each in the same order: the platform, sample questions and the assessment report. Facts only, for the team to evaluate.',
+    search:'Search vendors',all:'All',of:'of',vendors:'vendors',
+    compare:'Compare',openCase:'Open case study',evidence:'Evidence',
+    atGlance:'At a glance',caseStudy:'Case study',
+    prev:'Previous',next:'Next',close:'Close',enlarge:'Enlarge',
+    showAll:'Show all',screens:'screens',
+    compareSide:'Compare side by side',
+    compareNote:'Tick "Compare" on up to four vendors. Showing ',
+    noMatch:'No vendor matches. Clear the search or choose All.',
+    notReviewed:'Not yet reviewed',none:'none',
+    footer:'Scope: AI readiness, AI literacy, AI fluency and AI proficiency assessments for non-technical roles. Descriptive only; evaluation is left to the review team. Vendor screens and reports belong to their owners and are shown for internal evaluation only.',
+    firstHand:'First-hand',vendorDemo:'Vendor demo',deskResearch:'Desk research',
+    tabTitles:{overview:'Overview',company:'Company',platform:'Platform',questions:'Sample questions',report:'Assessment report',takeaways:'Discussion points',sources:'Sources'},
+    fwEyebrow:'Cross-vendor analysis',fwTitle:'How to dissect an AI assessment',
+    fwLead:'A framework distilled from {n} case studies: six dimensions of AI capability, three assessment approaches and the patterns that matter for non-technical workers.',
+    fwVendorStudies:'vendor case studies',fwDimensions:'capability dimensions',fwApproaches:'design approaches',fwTerms:'terms vendors use',fwLiveAI:'put AI tools in the test',
+    fwSixTerms:'Six terms, one market',fwTermsNote:'Vendors use different words for overlapping products. No two define these the same way.',
+    fwTermHead:['Term','Used by','What they mean'],
+    fwFourCats:'Four categories: a progression',fwFourCatsNote:'We mapped each vendor to the category that best describes what their assessment primarily measures. The progression goes from awareness to mastery.',
+    fwFourApproaches:'Four approaches to assessment',fwFourApproachesNote:'Most vendors mix approaches. The question is which layer carries the most weight.',
+    fwVendorsLabel:'Vendors',fwEvidenceType:'Evidence type',fwTypicalTime:'Typical time',
+    fwSixDims:'Six dimensions of AI capability',fwDimNote:'"Core" means it is a central, directly-tested part. "Partial" means it is touched indirectly. A dash means absent.',
+    fwDimension:'Dimension',fwCore:'Core: directly tested',fwPartial:'Partial: indirect',fwAbsent:'Absent',
+    fwFormats:'Question formats across vendors',fwFormat:'Format',
+    fwTopics:'Knowledge topics that keep appearing',fwTopicsNote:'How many of the {n} vendors test or ask about each topic.',
+    fwMatters:'What matters for non-technical workers',
+    fwConverges:'What the market converges on',fwSeparates:'What separates the stronger tests',
+    fwGaps:'Gaps across the market',fwBack:'Back to all vendors',
+    fwLow:'Low 1 to 4',fwMod:'Moderate 5 to 6',fwHigh:'High 7 to 10',
+    catReadiness:'AI readiness',catLiteracy:'AI literacy',catFluency:'AI fluency',catProficiency:'AI proficiency'
+  },zh:{
+    confidential:'内部评审 · 机密',title:'评估案例研究',
+    allVendors:'所有供应商',framework:'分析框架',jumpLabel:'跳转至案例研究',
+    eyebrow:'竞品研究',
+    heroTitle:'面向非技术岗位的 AI 就绪度、素养、流利度和熟练度评估',
+    heroLead:'每个供应商一份市场案例研究，均按相同顺序呈现：平台、样题和评估报告。仅呈现事实，供团队评估。',
+    search:'搜索供应商',all:'全部',of:'/',vendors:'个供应商',
+    compare:'对比',openCase:'查看案例研究',evidence:'证据',
+    atGlance:'概览',caseStudy:'案例研究',
+    prev:'上一个',next:'下一个',close:'关闭',enlarge:'放大',
+    showAll:'显示全部',screens:'张截图',
+    compareSide:'并排对比',
+    compareNote:'勾选“对比”可选择最多四个供应商。当前显示：',
+    noMatch:'没有匹配的供应商。请清除搜索或选择“全部”。',
+    notReviewed:'尚未评审',none:'无',
+    footer:'范围：面向非技术岗位的 AI 就绪度、素养、流利度和熟练度评估。仅作描述性呈现，评估由评审团队完成。供应商界面截图和报告归其所有者所有，仅供内部评估使用。',
+    firstHand:'亲身体验',vendorDemo:'供应商演示',deskResearch:'桌面研究',
+    tabTitles:{overview:'概述',company:'公司',platform:'平台',questions:'样题',report:'评估报告',takeaways:'讨论要点',sources:'来源'},
+    fwEyebrow:'跨供应商分析',fwTitle:'如何解析 AI 评估',
+    fwLead:'从 {n} 个案例研究中提炼的框架：六个 AI 能力维度、三种评估方法以及对非技术工作者重要的模式。',
+    fwVendorStudies:'个供应商案例研究',fwDimensions:'个能力维度',fwApproaches:'种设计方法',fwTerms:'个供应商术语',fwLiveAI:'将 AI 工具纳入测试',
+    fwSixTerms:'六个术语，一个市场',fwTermsNote:'供应商用不同的词汇描述重叠的产品。没有两家的定义完全相同。',
+    fwTermHead:['术语','使用者','含义'],
+    fwFourCats:'四个类别：逐步进阶',fwFourCatsNote:'我们将每个供应商归入最能描述其评估主要测量内容的类别。从认知到精通逐步进阶。',
+    fwFourApproaches:'四种评估方法',fwFourApproachesNote:'大多数供应商混合使用多种方法。关键是哪个层面占最大比重。',
+    fwVendorsLabel:'供应商',fwEvidenceType:'证据类型',fwTypicalTime:'典型时长',
+    fwSixDims:'六个 AI 能力维度',fwDimNote:'“核心”表示它是中心的、直接测试的部分。“部分”表示间接涉及。破折号表示缺失。',
+    fwDimension:'维度',fwCore:'核心：直接测试',fwPartial:'部分：间接涉及',fwAbsent:'缺失',
+    fwFormats:'各供应商的题型',fwFormat:'题型',
+    fwTopics:'反复出现的知识主题',fwTopicsNote:'{n} 个供应商中有多少测试或询问了每个主题。',
+    fwMatters:'对非技术工作者重要的是什么',
+    fwConverges:'市场的共识',fwSeparates:'更强测试的区别',
+    fwGaps:'市场差距',fwBack:'返回所有供应商',
+    fwLow:'低 1–4',fwMod:'中 5–6',fwHigh:'高 7–10',
+    catReadiness:'AI readiness（AI就绪度）',catLiteracy:'AI literacy（AI素养）',catFluency:'AI fluency（AI流利度）',catProficiency:'AI proficiency（AI熟练度）'
+  }};
+  function l(k){return LANG[curLang][k]||LANG.en[k]||k}
+  function tx(c,f){return curLang==='zh'&&c.zh&&c.zh[f]!=null?c.zh[f]:c[f]}
+  function txTabs(c){return curLang==='zh'&&c.zh&&c.zh.tabs?c.zh.tabs:c.tabs}
+  function evLabel(ev){return ev==='First-hand'?l('firstHand'):ev==='Vendor demo'?l('vendorDemo'):ev==='Desk research'?l('deskResearch'):ev}
+  function catLabel(c){return c==='AI readiness'?l('catReadiness'):c==='AI literacy'?l('catLiteracy'):c==='AI fluency'?l('catFluency'):c==='AI proficiency'?l('catProficiency'):c}
+  function tabTitle(id){var tt=l('tabTitles');return tt&&tt[id]?tt[id]:id}
   var RATE={Strong:'good',Partial:'mid',Weak:'poor'};
   var pill=function(r,label){return h('span',{'class':'pill '+(RATE[r]||'mid'),text:label||r})};
   var CAT_KEY={'AI readiness':'readiness','AI literacy':'literacy','AI fluency':'fluency','AI proficiency':'proficiency'};
-  var catBadge=function(c){var k=CAT_KEY[(c||'').trim()];return k?h('span',{'class':'cat cat-'+k,text:c}):null};
+  var catBadge=function(c){var k=CAT_KEY[(c||'').trim()];return k?h('span',{'class':'cat cat-'+k,text:catLabel(c)}):null};
   var shots=[], idx=0, lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
-  function show(i){idx=(i+shots.length)%shots.length;lbImg.src=shots[idx].src;lbImg.alt=shots[idx].cap;lbCap.textContent=shots[idx].cap+'  ('+(idx+1)+' of '+shots.length+')';lb.hidden=false}
+  function show(i){idx=(i+shots.length)%shots.length;lbImg.src=shots[idx].src;lbImg.alt=shots[idx].cap;lbCap.textContent=shots[idx].cap+'  ('+(idx+1)+' '+l('of')+' '+shots.length+')';lb.hidden=false}
   function shot(base,g){var src=base+g.file,i=shots.length;shots.push({src:src,cap:g.label});var b=h('button',{type:'button','class':'shot','aria-label':'Enlarge: '+g.label},[h('img',{src:src,alt:g.label,loading:'lazy'})]);b.onclick=function(){show(i)};return b}
   document.getElementById('lbClose').onclick=function(){lb.hidden=true};
   document.getElementById('lbPrev').onclick=function(){show(idx-1)};
@@ -233,7 +315,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   lb.onclick=function(e){if(e.target===lb||e.target.className==='stage')lb.hidden=true};
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
   var band=function(v){return v>=7?'var(--high)':v>=5?'var(--mod)':'var(--low)'};
-  function glance(c){return h('ul',{'class':'sc'},(c.glance||[]).map(function(s){return h('li',null,[h('span',{text:s[0]}),h('span',{text:s[1]})])}))}
+  function glance(c){var g=tx(c,'glance')||c.glance||[];return h('ul',{'class':'sc'},g.map(function(s){return h('li',null,[h('span',{text:s[0]}),h('span',{text:s[1]})])}))}
 
   var R={
     prose:function(b){return h('div',{'class':'prose',html:b.html})},
@@ -243,9 +325,9 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     figure:function(b,base){return h('figure',{'class':'figure'},[shot(base,{file:b.file,label:b.caption}),h('figcaption',{text:b.caption})])},
     gallery:function(b,base){var lim=b.limit||b.items.length,g=h('div',{'class':'gallery '+(b.variant||'')}),w=h('div',{'class':'block'},[g]);
       b.items.forEach(function(it,i){var f=h('figure',null,[shot(base,it),h('figcaption',{text:it.label})]);if(i>=lim)f.hidden=true;g.appendChild(f)});
-      if(b.items.length>lim){var m=h('button',{type:'button','class':'more',text:'Show all '+b.items.length+' screens'});m.onclick=function(){[].forEach.call(g.children,function(f){f.hidden=false});m.remove()};w.appendChild(m)}return w},
+      if(b.items.length>lim){var m=h('button',{type:'button','class':'more',text:l('showAll')+' '+b.items.length+' '+l('screens')});m.onclick=function(){[].forEach.call(g.children,function(f){f.hidden=false});m.remove()};w.appendChild(m)}return w},
     table:function(b){var t=h('table');if(b.head)t.appendChild(h('thead',null,[h('tr',null,b.head.map(function(x){return h('th',{text:x})}))]));t.appendChild(h('tbody',null,b.rows.map(function(r){return h('tr',null,r.map(function(c,i){return i===0&&b.rowHead?h('th',{html:c,scope:'row'}):h('td',{html:String(c)})}))})));return h('div',{'class':'tw'},[t])},
-    bars:function(b){var w=h('div',{'class':'bars'},b.items.map(function(r){var i=h('i');i.style.width=(r[1]/b.max*100)+'%';i.style.background=band(r[1]);return h('div',{'class':'bar-row'},[h('span',{text:r[0]}),h('div',{'class':'track'},[i]),h('b',{text:r[1]+' / '+b.max})])}));w.appendChild(h('div',{'class':'legend',html:'<span><i style="background:var(--low)"></i>Low 1 to 4</span><span><i style="background:var(--mod)"></i>Moderate 5 to 6</span><span><i style="background:var(--high)"></i>High 7 to 10</span>'}));return w},
+    bars:function(b){var w=h('div',{'class':'bars'},b.items.map(function(r){var i=h('i');i.style.width=(r[1]/b.max*100)+'%';i.style.background=band(r[1]);return h('div',{'class':'bar-row'},[h('span',{text:r[0]}),h('div',{'class':'track'},[i]),h('b',{text:r[1]+' / '+b.max})])}));w.appendChild(h('div',{'class':'legend',html:'<span><i style="background:var(--low)"></i>'+l('fwLow')+'</span><span><i style="background:var(--mod)"></i>'+l('fwMod')+'</span><span><i style="background:var(--high)"></i>'+l('fwHigh')+'</span>'}));return w},
     two:function(b){return h('div',{'class':'two'},b.cols.map(function(c){return h('div',{'class':'card'},[h('h3',{text:c.title}),h('ul',null,c.items.map(function(x){return h('li',{html:x})}))])}))},
     chips:function(b){return h('ul',{'class':'chips'},b.items.map(function(c){return h('li',{html:c[0]+(c[1]!=null?'<b>'+c[1]+'</b>':'')})}))},
     timeline:function(b){return h('ul',{'class':'tl'},b.items.map(function(t){return h('li',null,[h('b',{text:t[0]}),h('span',{html:t[1]})])}))},
@@ -257,53 +339,53 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   var state={q:'',ev:'All',cat:'All',picked:null};
   var CATS=['All','AI readiness','AI literacy','AI fluency','AI proficiency'];
   function hub(){
-    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:'Competitor research'}),h('h1',{text:'AI readiness, literacy, fluency and proficiency assessments for non-technical roles'}),h('p',{'class':'lead',text:'One market case study per vendor, each in the same order: the platform, sample questions and the assessment report. Facts only, for the team to evaluate.'})])]));
+    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:l('eyebrow')}),h('h1',{text:l('heroTitle')}),h('p',{'class':'lead',text:l('heroLead')})])]));
     if(!state.picked)state.picked=cases.slice(0,3).map(function(c){return c.slug});
     var evs=['All'];cases.forEach(function(c){if(c.evidence&&evs.indexOf(c.evidence)<0)evs.push(c.evidence)});
-    var search=h('input',{type:'search',id:'vendorSearch',placeholder:'Search vendors','aria-label':'Search vendors'});search.value=state.q;
+    var search=h('input',{type:'search',id:'vendorSearch',placeholder:l('search'),'aria-label':l('search')});search.value=state.q;
     var catFilters=h('div',{'class':'filters',role:'group','aria-label':'Filter by category'});
     var evFilters=h('div',{'class':'filters',role:'group','aria-label':'Filter by evidence'}), count=h('span',{'class':'count'});
     var grid=h('div',{'class':'vendors'}), detail=h('section',{'class':'block'});
     app.appendChild(h('div',{'class':'controls'},[search,catFilters,count]));app.appendChild(h('div',{'class':'controls',style:'margin-top:-14px'},[evFilters]));app.appendChild(grid);app.appendChild(detail);
     function drawFilters(){
-      catFilters.textContent='';CATS.forEach(function(ct){var k=CAT_KEY[ct];var cls='';if(state.cat===ct&&k)cls=' cat-'+k;var b=h('button',{type:'button',text:ct,'aria-pressed':String(state.cat===ct)});if(cls)b.className+=cls;b.onclick=function(){state.cat=ct;drawFilters();draw()};catFilters.appendChild(b)});
-      evFilters.textContent='';evs.forEach(function(e){var b=h('button',{type:'button',text:e,'aria-pressed':String(state.ev===e)});b.onclick=function(){state.ev=e;drawFilters();draw()};evFilters.appendChild(b)})
+      catFilters.textContent='';CATS.forEach(function(ct){var k=CAT_KEY[ct];var cls='';if(state.cat===ct&&k)cls=' cat-'+k;var lab=ct==='All'?l('all'):catLabel(ct);var b=h('button',{type:'button',text:lab,'aria-pressed':String(state.cat===ct)});if(cls)b.className+=cls;b.onclick=function(){state.cat=ct;drawFilters();draw()};catFilters.appendChild(b)});
+      evFilters.textContent='';evs.forEach(function(e){var lab=e==='All'?l('all'):evLabel(e);var b=h('button',{type:'button',text:lab,'aria-pressed':String(state.ev===e)});b.onclick=function(){state.ev=e;drawFilters();draw()};evFilters.appendChild(b)})
     }
     function match(c){if(state.cat!=='All'&&c.category!==state.cat)return false;if(state.ev!=='All'&&c.evidence!==state.ev)return false;if(!state.q)return true;return JSON.stringify([c.name,c.product,c.summary,c.category,c.compare]).toLowerCase().indexOf(state.q.toLowerCase())>=0}
     function draw(){
-      var list=cases.filter(match);count.textContent=list.length+' of '+cases.length+' vendors';grid.textContent='';
-      if(!list.length)grid.appendChild(h('div',{'class':'empty',text:'No vendor matches. Clear the search or choose All.'}));
+      var list=cases.filter(match);count.textContent=list.length+' '+l('of')+' '+cases.length+' '+l('vendors');grid.textContent='';
+      if(!list.length)grid.appendChild(h('div',{'class':'empty',text:l('noMatch')}));
       list.forEach(function(c){
         var cb=h('input',{type:'checkbox',id:'pick-'+c.slug});cb.checked=state.picked.indexOf(c.slug)>=0;
         cb.onchange=function(){var i=state.picked.indexOf(c.slug);if(i>=0)state.picked.splice(i,1);else{state.picked.push(c.slug);if(state.picked.length>4){var d=state.picked.shift(),o=document.getElementById('pick-'+d);if(o)o.checked=false}}drawDetail()};
         var card=h('div',{'class':'card vendor'},[
-          h('div',{'class':'top'},[h('div',null,[h('h3',null,[h('a',{href:'#'+c.slug,text:c.name,style:'color:inherit;text-decoration:none'})]),h('p',{'class':'sub',text:c.product})]),catBadge(c.category)]),
-          h('p',{text:c.summary}),glance(c),
-          h('div',{'class':'top'},[h('a',{'class':'go',href:'#'+c.slug,text:'Open case study'}),h('label',{'class':'pick','for':'pick-'+c.slug},[cb,h('span',{text:'Compare'})])]),
-          h('span',{'class':'badge'+(c.evidence==='First-hand'?'':' flag'),text:'Evidence: '+(c.evidence||'to do'),style:'align-self:flex-start'})]);
+          h('div',{'class':'top'},[h('div',null,[h('h3',null,[h('a',{href:'#'+c.slug,text:c.name,style:'color:inherit;text-decoration:none'})]),h('p',{'class':'sub',text:tx(c,'product')})]),catBadge(c.category)]),
+          h('p',{text:tx(c,'summary')}),glance(c),
+          h('div',{'class':'top'},[h('a',{'class':'go',href:'#'+c.slug,text:l('openCase')}),h('label',{'class':'pick','for':'pick-'+c.slug},[cb,h('span',{text:l('compare')})])]),
+          h('span',{'class':'badge'+(c.evidence==='First-hand'?'':' flag'),text:l('evidence')+': '+(evLabel(c.evidence)||'to do'),style:'align-self:flex-start'})]);
         grid.appendChild(card)});
     }
     function drawDetail(){
-      var sel=cases.filter(function(c){return state.picked.indexOf(c.slug)>=0});detail.textContent='';detail.appendChild(h('h2',{text:'Compare side by side'}));
-      detail.appendChild(h('p',{'class':'note',text:'Tick "Compare" on up to four vendors. Showing '+(sel.length?sel.map(function(c){return c.name}).join(', '):'none')+'.'}));
+      var sel=cases.filter(function(c){return state.picked.indexOf(c.slug)>=0});detail.textContent='';detail.appendChild(h('h2',{text:l('compareSide')}));
+      detail.appendChild(h('p',{'class':'note',text:l('compareNote')+(sel.length?sel.map(function(c){return c.name}).join(', '):l('none'))+'.'}));
       if(!sel.length)return;var keys=[];sel.forEach(function(c){Object.keys(c.compare||{}).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
-      detail.appendChild(R.table({rowHead:true,head:[''].concat(sel.map(function(c){return c.name})),rows:keys.map(function(k){return [k].concat(sel.map(function(c){return (c.compare||{})[k]||'Not yet reviewed'}))})}));
+      detail.appendChild(R.table({rowHead:true,head:[''].concat(sel.map(function(c){return c.name})),rows:keys.map(function(k){return [k].concat(sel.map(function(c){var cmp=tx(c,'compare')||c.compare||{};return cmp[k]||l('notReviewed')}))})}));
     }
     search.oninput=function(){state.q=search.value;draw()};
     drawFilters();draw();drawDetail();
   }
   function casePage(c){
     var base='case-studies/'+c.slug+'/';
-    var heroBadges=(c.badges||[]).map(function(x){return h('span',{'class':'badge'+(x[1]?' flag':''),text:x[0]})});var cb=catBadge(c.category);if(cb)heroBadges.unshift(cb);
-    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:'Case study'}),h('h1',{text:c.name}),h('p',{'class':'lead',text:c.product+'. '+c.summary}),h('div',{'class':'badges'},heroBadges)])]));
-    if(c.glance)app.appendChild(h('div',{'class':'verdict'},[h('div',{'class':'card'},[h('h2',{text:'At a glance'}),glance(c)])]));
-    if(c.facts)app.appendChild(R.facts({items:c.facts}));
-    var key='tab-'+c.slug, cur=mem.get(key); if(!c.tabs.some(function(t){return t.id===cur}))cur=c.tabs[0].id;
+    var useBadges=tx(c,'badges')||c.badges||[];var heroBadges=useBadges.map(function(x){return h('span',{'class':'badge'+(x[1]?' flag':''),text:x[0]})});var cb=catBadge(c.category);if(cb)heroBadges.unshift(cb);
+    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:l('caseStudy')}),h('h1',{text:c.name}),h('p',{'class':'lead',text:tx(c,'product')+'. '+tx(c,'summary')}),h('div',{'class':'badges'},heroBadges)])]));
+    if(c.glance)app.appendChild(h('div',{'class':'verdict'},[h('div',{'class':'card'},[h('h2',{text:l('atGlance')}),glance(c)])]));
+    if(c.facts)app.appendChild(R.facts({items:tx(c,'facts')||c.facts}));
+    var useTabs=txTabs(c), key='tab-'+c.slug, cur=mem.get(key); if(!useTabs.some(function(t){return t.id===cur}))cur=useTabs[0].id;
     var tabs=h('div',{'class':'tabs',role:'tablist'}), panel=h('div',{'class':'panel',role:'tabpanel'});
-    function open(id){cur=id;mem.set(key,id);[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});panel.textContent='';shots=[];c.tabs.filter(function(t){return t.id===id})[0].blocks.forEach(function(b){panel.appendChild(block(b,base))})}
-    c.tabs.forEach(function(t){var b=h('button',{type:'button',role:'tab',text:t.title});b.dataset.id=t.id;b.onclick=function(){open(t.id)};tabs.appendChild(b)});
+    function open(id){cur=id;mem.set(key,id);[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});panel.textContent='';shots=[];useTabs.filter(function(t){return t.id===id})[0].blocks.forEach(function(b){panel.appendChild(block(b,base))})}
+    useTabs.forEach(function(t){var b=h('button',{type:'button',role:'tab',text:tabTitle(t.id)});b.dataset.id=t.id;b.onclick=function(){open(t.id)};tabs.appendChild(b)});
     app.appendChild(tabs);app.appendChild(panel);open(cur);
-    var i=cases.indexOf(c),pv=cases[i-1],nx=cases[i+1];app.appendChild(h('div',{'class':'pager'},[pv?h('a',{href:'#'+pv.slug,text:'Previous: '+pv.name}):h('a',{href:'#overview',text:'All vendors'}),nx?h('a',{href:'#'+nx.slug,text:'Next: '+nx.name}):h('a',{href:'#overview',text:'All vendors'})]));
+    var i=cases.indexOf(c),pv=cases[i-1],nx=cases[i+1];app.appendChild(h('div',{'class':'pager'},[pv?h('a',{href:'#'+pv.slug,text:l('prev')+': '+pv.name}):h('a',{href:'#overview',text:l('allVendors')}),nx?h('a',{href:'#'+nx.slug,text:l('next')+': '+nx.name}):h('a',{href:'#overview',text:l('allVendors')})]));
   }
   // ---- Framework analysis data ----
   var FW_DIM=[
@@ -352,12 +434,13 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   ];
   function frameworkPage(){
     hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[
-      h('div',{'class':'eyebrow',text:'Cross-vendor analysis'}),
-      h('h1',{text:'How to dissect an AI assessment'}),
-      h('p',{'class':'lead',text:'A framework distilled from '+cases.length+' case studies: six dimensions of AI capability, three assessment approaches and the patterns that matter for non-technical workers.'})])]));
-    app.appendChild(R.facts({items:[[String(cases.length),'vendor case studies'],['6','capability dimensions'],['4','design approaches'],['6','terms vendors use'],['4','put AI tools in the test']]}));
+      h('div',{'class':'eyebrow',text:l('fwEyebrow')}),
+      h('h1',{text:l('fwTitle')}),
+      h('p',{'class':'lead',text:l('fwLead').replace('{n}',cases.length)})])]));
+    app.appendChild(R.facts({items:[[String(cases.length),l('fwVendorStudies')],['6',l('fwDimensions')],['4',l('fwApproaches')],['6',l('fwTerms')],['4',l('fwLiveAI')]]}));
     // Terms
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Six terms, one market'}),h('p',{'class':'note',text:'Vendors use different words for overlapping products. No two define these the same way.'}),R.table({head:['Term','Used by','What they mean'],rows:FW_TERMS,rowHead:true})]));
+    var th=l('fwTermHead');
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwSixTerms')}),h('p',{'class':'note',text:l('fwTermsNote')}),R.table({head:th,rows:FW_TERMS,rowHead:true})]));
     // Category progression
     var catData=[
       {cat:'AI readiness',key:'readiness',who:'Mercer, SHL, iMocha',desc:'Awareness and willingness. Do people understand what AI is and are they open to using it? Measured through self-report, personality inventories and knowledge quizzes.',n:cases.filter(function(c){return c.category==='AI readiness'}).length},
@@ -365,7 +448,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       {cat:'AI fluency',key:'fluency',who:'Canditech, CodeSignal, Vervoe, TestGorilla, Bryq, Harver',desc:'Practical use. Can people use AI tools effectively on real work tasks? Measured through simulations, prompt writing and work samples.',n:cases.filter(function(c){return c.category==='AI fluency'}).length},
       {cat:'AI proficiency',key:'proficiency',who:'Codility, Maki',desc:'Mastery and integration. Can people optimise AI workflows, troubleshoot tools and drive impact? Measured through complex simulations and behavioural assessment.',n:cases.filter(function(c){return c.category==='AI proficiency'}).length}
     ];
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Four categories: a progression'}),h('p',{'class':'note',text:'We mapped each vendor to the category that best describes what their assessment primarily measures. The progression goes from awareness to mastery.'}),h('div',{'class':'fw-cards'},catData.map(function(cd){return h('div',{'class':'card',style:'border-top:3px solid var(--cat-'+cd.key+')'},[h('div',{style:'display:flex;justify-content:space-between;align-items:center'},[h('h3',{text:cd.cat}),h('span',{'class':'cat cat-'+cd.key,text:cd.n+' vendor'+(cd.n!==1?'s':'')})]),h('p',{text:cd.desc}),h('p',{'class':'note',text:cd.who})])}))]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwFourCats')}),h('p',{'class':'note',text:l('fwFourCatsNote')}),h('div',{'class':'fw-cards'},catData.map(function(cd){return h('div',{'class':'card',style:'border-top:3px solid var(--cat-'+cd.key+')'},[h('div',{style:'display:flex;justify-content:space-between;align-items:center'},[h('h3',{text:cd.cat}),h('span',{'class':'cat cat-'+cd.key,text:cd.n+' vendor'+(cd.n!==1?'s':'')})]),h('p',{text:cd.desc}),h('p',{'class':'note',text:cd.who})])}))]));
     // Four approaches
     var archs=[
       {t:'Self-report',who:'SHL, Mercer (personality), Aon (behaviour)',d:'Infer AI readiness from how people describe their work habits. Fast but indirect: no evidence of what the person can actually do with AI.',ev:'What people say about themselves',tm:'15 to 30 min'},
@@ -373,34 +456,38 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       {t:'Situational judgement',who:'Bryq (SJT), Maki, Harver, TestGorilla (AI interview)',d:'Present realistic workplace scenarios and score which course of action the person chooses. Closer to doing than a quiz, but still hypothetical.',ev:'What people would do',tm:'8 to 17 min'},
       {t:'Performance task',who:'Canditech (tasks), Codility, CodeSignal, Vervoe, Bryq (simulation)',d:'Give people a realistic task with AI tools and score what they produce. The only approach that shows what someone can do.',ev:'What people can do',tm:'15 to 60 min'}
     ];
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Four approaches to assessment'}),h('p',{'class':'note',text:'Most vendors mix approaches. The question is which layer carries the most weight.'}),h('div',{'class':'fw-cards'},archs.map(function(ar){return h('div',{'class':'card'},[h('h3',{text:ar.t}),h('p',{text:ar.d}),h('ul',{'class':'sc'},[h('li',null,[h('span',{text:'Vendors'}),h('span',{text:ar.who})]),h('li',null,[h('span',{text:'Evidence type'}),h('span',{text:ar.ev})]),h('li',null,[h('span',{text:'Typical time'}),h('span',{text:ar.tm})])])])}))]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwFourApproaches')}),h('p',{'class':'note',text:l('fwFourApproachesNote')}),h('div',{'class':'fw-cards'},archs.map(function(ar){return h('div',{'class':'card'},[h('h3',{text:ar.t}),h('p',{text:ar.d}),h('ul',{'class':'sc'},[h('li',null,[h('span',{text:l('fwVendorsLabel')}),h('span',{text:ar.who})]),h('li',null,[h('span',{text:l('fwEvidenceType')}),h('span',{text:ar.ev})]),h('li',null,[h('span',{text:l('fwTypicalTime')}),h('span',{text:ar.tm})])])])}))]));
     // Dimension heatmap
-    var hmT=h('table'),hmH=[h('th',{text:'Dimension'})];cases.forEach(function(c){hmH.push(h('th',{text:c.name}))});
+    var hmT=h('table'),hmH=[h('th',{text:l('fwDimension')})];cases.forEach(function(c){hmH.push(h('th',{text:c.name}))});
     hmT.appendChild(h('thead',null,[h('tr',null,hmH)]));
     var hmB=h('tbody');FW_DIM.forEach(function(d){var row=[h('th',{scope:'row',text:d.name,title:d.desc})];cases.forEach(function(c){var lv=d.v[c.slug]||0,lb=lv===2?'Core':lv===1?'Partial':'—';row.push(h('td',{'class':'hm-'+lv,text:lb}))});hmB.appendChild(h('tr',null,row))});hmT.appendChild(hmB);
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Six dimensions of AI capability'}),h('p',{'class':'note',text:'"Core" means it is a central, directly-tested part. "Partial" means it is touched indirectly. A dash means absent.'}),h('div',{'class':'hm'},[hmT]),h('div',{'class':'fw-leg'},[h('span',{html:'<b class="hm-2"></b>Core: directly tested'}),h('span',{html:'<b class="hm-1"></b>Partial: indirect'}),h('span',{html:'<b class="hm-0"></b>Absent'})]),h('ul',{'class':'sc kv',style:'margin-top:16px'},FW_DIM.map(function(d){return h('li',null,[h('span',{text:d.name}),h('span',{text:d.desc})])}))]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwSixDims')}),h('p',{'class':'note',text:l('fwDimNote')}),h('div',{'class':'hm'},[hmT]),h('div',{'class':'fw-leg'},[h('span',{html:'<b class="hm-2"></b>'+l('fwCore')}),h('span',{html:'<b class="hm-1"></b>'+l('fwPartial')}),h('span',{html:'<b class="hm-0"></b>'+l('fwAbsent')})]),h('ul',{'class':'sc kv',style:'margin-top:16px'},FW_DIM.map(function(d){return h('li',null,[h('span',{text:d.name}),h('span',{text:d.desc})])}))]));
     // Format matrix
-    var fmT=h('table'),fmH=[h('th',{text:'Format'})];cases.forEach(function(c){fmH.push(h('th',{text:c.name}))});
+    var fmT=h('table'),fmH=[h('th',{text:l('fwFormat')})];cases.forEach(function(c){fmH.push(h('th',{text:c.name}))});
     fmT.appendChild(h('thead',null,[h('tr',null,fmH)]));
     var fmB=h('tbody');FW_FMT.forEach(function(f){var row=[h('th',{scope:'row',text:f[0]})];cases.forEach(function(c){var on=f[1][c.slug]||0;row.push(h('td',{'class':on?'hm-2':'hm-0',text:on?'✓':'—'}))});fmB.appendChild(h('tr',null,row))});fmT.appendChild(fmB);
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Question formats across vendors'}),h('div',{'class':'hm'},[fmT])]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwFormats')}),h('div',{'class':'hm'},[fmT])]));
     // Knowledge topics bars
-    var mx=cases.length,bd=h('div',{'class':'fw-bars'});FW_TOPICS.forEach(function(t){var i=h('i');i.style.width=(t[1]/mx*100)+'%';bd.appendChild(h('div',{'class':'fw-bar'},[h('span',{text:t[0]}),h('div',{'class':'track'},[i]),h('b',{text:t[1]+' of '+mx})]))});
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Knowledge topics that keep appearing'}),h('p',{'class':'note',text:'How many of the '+mx+' vendors test or ask about each topic.'}),bd]));
+    var mx=cases.length,bd=h('div',{'class':'fw-bars'});FW_TOPICS.forEach(function(t){var i=h('i');i.style.width=(t[1]/mx*100)+'%';bd.appendChild(h('div',{'class':'fw-bar'},[h('span',{text:t[0]}),h('div',{'class':'track'},[i]),h('b',{text:t[1]+' '+l('of')+' '+mx})]))});
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwTopics')}),h('p',{'class':'note',text:l('fwTopicsNote').replace('{n}',mx)}),bd]));
     // What matters
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'What matters for non-technical workers'}),h('div',{'class':'two'},[h('div',{'class':'card'},[h('h3',{text:'What the market converges on'}),h('ul',null,[h('li',{text:'Knowing what AI can and cannot do, and being able to explain it. Tested by 9 of 12 vendors.'}),h('li',{text:'Checking AI output before it reaches someone else: hallucinations, bias, misleading framing. Tested by 11 of 12.'}),h('li',{text:'Writing and improving a prompt to get useful work from an AI tool. Tested by 10 of 12.'}),h('li',{text:'Ethical awareness: privacy, consent, disclosure and knowing when not to use AI. Tested by 8 of 12.'}),h('li',{text:'Applying AI to the actual job, not abstract scenarios. Tested by 8 of 12.'})])]),h('div',{'class':'card'},[h('h3',{text:'What separates the stronger tests'}),h('ul',null,[h('li',{text:'Tasks are anchored in a specific role, not generic AI trivia (Canditech, CodeSignal, Vervoe, Harver, Maki).'}),h('li',{text:'An AI tool is live inside the test, so the assessor sees real prompting behaviour (Canditech, CodeSignal, Vervoe, Bryq).'}),h('li',{text:'Output has planted errors the person must find, classify and fix (Bryq simulation, Canditech, CodeSignal).'}),h('li',{text:'Multiple assessment methods triangulate: SJT plus simulation (Bryq), or quiz plus AI interview (TestGorilla).'}),h('li',{text:'Role-matched levels so the same framework works from admin to leadership (Bryq: Aware, Functional, Advanced).'})])])])]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwMatters')}),h('div',{'class':'two'},[h('div',{'class':'card'},[h('h3',{text:l('fwConverges')}),h('ul',null,[h('li',{text:'Knowing what AI can and cannot do, and being able to explain it. Tested by 9 of 12 vendors.'}),h('li',{text:'Checking AI output before it reaches someone else: hallucinations, bias, misleading framing. Tested by 11 of 12.'}),h('li',{text:'Writing and improving a prompt to get useful work from an AI tool. Tested by 10 of 12.'}),h('li',{text:'Ethical awareness: privacy, consent, disclosure and knowing when not to use AI. Tested by 8 of 12.'}),h('li',{text:'Applying AI to the actual job, not abstract scenarios. Tested by 8 of 12.'})])]),h('div',{'class':'card'},[h('h3',{text:l('fwSeparates')}),h('ul',null,[h('li',{text:'Tasks are anchored in a specific role, not generic AI trivia (Canditech, CodeSignal, Vervoe, Harver, Maki).'}),h('li',{text:'An AI tool is live inside the test, so the assessor sees real prompting behaviour (Canditech, CodeSignal, Vervoe, Bryq).'}),h('li',{text:'Output has planted errors the person must find, classify and fix (Bryq simulation, Canditech, CodeSignal).'}),h('li',{text:'Multiple assessment methods triangulate: SJT plus simulation (Bryq), or quiz plus AI interview (TestGorilla).'}),h('li',{text:'Role-matched levels so the same framework works from admin to leadership (Bryq: Aware, Functional, Advanced).'})])])])]));
     // Gaps
     var gaps=['No vendor tests all four layers (knowledge, attitude, judgement, performance) in one validated assessment. Bryq comes closest with its SJT plus live simulation.','Validity evidence is thin everywhere. Only SHL and Codility reference technical manuals, and those cover their legacy products, not their AI tests. Newer vendors (TestGorilla, Bryq, Maki, Harver) cite frameworks (UNESCO, SFIA) but publish no coefficients.','No vendor publishes a standard definition of what AI readiness, literacy, fluency or proficiency means as a measurable construct. Six different terms are used, with significant overlap.','Only four vendors give candidates a live AI tool inside the test: Canditech, CodeSignal, Vervoe and Bryq. The rest test about AI, not with AI.','Development resources in the report are provided only by Aon and SHL. Most vendors stop at a score. No new vendor (TestGorilla, iMocha, Maki, Bryq, Harver) offers candidate development paths.','Candidate feedback is absent or minimal in most products. TestGorilla (AI Fluent badge) and Aon (development report) are the exceptions.','Most AI assessments launched in 2025 or 2026. Long-term data on predictive validity does not exist yet for any of them.'];
-    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Gaps across the market'}),h('ul',{'class':'fw-gaps'},gaps.map(function(g){return h('li',{text:g})}))]));
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:l('fwGaps')}),h('ul',{'class':'fw-gaps'},gaps.map(function(g){return h('li',{text:g})}))]));
     // Compare link
-    app.appendChild(h('div',{'class':'pager'},[h('a',{href:'#overview',text:'Back to all vendors'})]));
+    app.appendChild(h('div',{'class':'pager'},[h('a',{href:'#overview',text:l('fwBack')})]));
   }
+  // language toggle
+  document.querySelector('.lang-toggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===curLang)return;curLang=b.dataset.lang;mem.set('lang',curLang);[].forEach.call(document.querySelectorAll('.lang-toggle button'),function(x){x.setAttribute('aria-pressed',String(x.dataset.lang===curLang))});document.getElementById('brand').innerHTML='<small>'+l('confidential')+'</small>'+l('title');document.getElementById('footer').textContent=l('footer');route()});
+  // apply saved language on load
+  (function(){document.getElementById('brand').innerHTML='<small>'+l('confidential')+'</small>'+l('title');document.getElementById('footer').textContent=l('footer');[].forEach.call(document.querySelectorAll('.lang-toggle button'),function(x){x.setAttribute('aria-pressed',String(x.dataset.lang===curLang))})})();
   function route(){
     var s=(location.hash||'').slice(1), c=C[s], fw=s==='framework';
     app.textContent='';hero.textContent='';shots=[];nav.textContent='';
-    nav.appendChild(h('a',{href:'#overview',text:'All vendors','aria-current':(!c&&!fw)?'page':'false'}));
-    nav.appendChild(h('a',{href:'#framework',text:'Framework','aria-current':fw?'page':'false'}));
-    var sel=h('select',{'class':'jump',id:'jump','aria-label':'Go to a case study'},[h('option',{value:'',text:'Go to a case study ('+cases.length+')'})].concat(cases.map(function(x){var o=h('option',{value:x.slug,text:x.name});if(x===c)o.selected=true;return o})));
+    nav.appendChild(h('a',{href:'#overview',text:l('allVendors'),'aria-current':(!c&&!fw)?'page':'false'}));
+    nav.appendChild(h('a',{href:'#framework',text:l('framework'),'aria-current':fw?'page':'false'}));
+    var sel=h('select',{'class':'jump',id:'jump','aria-label':l('jumpLabel')},[h('option',{value:'',text:l('jumpLabel')+' ('+cases.length+')'})].concat(cases.map(function(x){var o=h('option',{value:x.slug,text:x.name});if(x===c)o.selected=true;return o})));
     sel.onchange=function(){location.hash=sel.value||'overview'};nav.appendChild(sel);
     fw?frameworkPage():c?casePage(c):hub(); window.scrollTo(0,0);
   }

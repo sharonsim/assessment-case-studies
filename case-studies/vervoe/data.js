@@ -113,6 +113,117 @@
         ['YouTube: How Vervoe Works (2:08, April 2026)','https://www.youtube.com/watch?v=CLSwAi9Yaaw','general platform; no video about the AI assessment was found']]},
       {type:'prose',html:ul(['Everything about the AI assessment itself is Vervoe\'s description. No AI task, AI report or price has been seen.','The platform screens come from a tour of a customer-service assessment, not an AI assessment.'])}
     ]}
-    ]
+    ],
+    zh:{
+      product:'AI 就绪度评估（按岗位定制）',
+      summary:'非固定测试：Vervoe 按岗位定制任务，让人在真实工作场景中使用 AI，然后用 AI 评分。',
+      badges:[['Vervoe 给我们的提案，以及公开页面'],['无现成 AI 测试：按岗位定制',true],['我们尚未体验或参加其 AI 评估',true]],
+      glance:[['供应商术语','AI readiness（AI 就绪度）；也使用 AI fluency、AI skills 和 AI capability'],
+        ['AI 专项内容','五项 AI 技能，通过为每个岗位定制的任务进行测试'],
+        ['实操 AI 使用','Vervoe 描述为使用 AI 完成的任务；未公开展示'],
+        ['检查 AI 输出','一项命名技能，例如评审 AI 生成的分析报告'],
+        ['参与者反馈','可选的 PDF 成绩单；除非雇主开启，否则不发送'],
+        ['完成时间','不固定；生成器生成 9 至 12 道题']],
+      facts:[['5','项 AI 技能'],['9 至 12','道题/每份生成的评估'],['30 分钟内','即可创建一份（供应商说法）'],['0','公开的 AI 样题'],['未公布','价格']],
+      compare:{
+        'Who it is for':'面向因 AI 而改变的岗位的招聘雇主，以及检查现有员工 AI 就绪度的企业',
+        'Length':'不固定。评估生成器生成 9 至 12 道题；模拟任务限时（Vervoe 演示中为 10 分钟）',
+        'What it measures':'提示词构建与迭代、输出评估、AI 工作流整合、判断何时不应使用 AI、对 AI 生成内容的判断力',
+        'Question formats':'文本、视频、音频、选择题、文件上传、文档、电子表格、演示文稿和工作模拟',
+        'AI-specific content':'为岗位编写的任务，例如营销人员撰写并优化 AI 营销文案。无通用 AI 题库',
+        'Hands-on AI task':'Vervoe 描述为是：任务需使用 AI 工具完成。无公开截图',
+        'Assessment report':'雇主候选人卡片：排名、各技能得分、AI 摘要和建议面试问题。网站展示了"AI 技能档案"',
+        'Feedback to participant':'可选的 PDF 成绩单，按技能显示低、中、高等级；默认关闭',
+        'Monitoring':'抄袭和 AI 内容标记、位置标记和题目打乱；摄像头截图和身份验证为付费选项',
+        'Price':'未公布；尚未向我们报价'
+      },
+      tabs:[
+      {id:'overview',title:'概述',blocks:[
+        {type:'prose',title:'产品简介',html:'<p>Vervoe 是一个以工作模拟为核心的技能评估平台。在 AI 方面，它不销售现成测试，而是为每个岗位定制评估，任务模拟该岗位如何使用 AI，并对产出进行评分。给我们的提案中还包含一个前置咨询步骤：先就每个职能部门"优秀 AI 能力"的标准达成一致，然后据此进行测试。</p>'},
+        {type:'figure',file:'deck/generic-vs-role-based.jpg',caption:'Vervoe 自己对通用 AI 素养测试与其按岗位定制方法的对比。来自 Vervoe 发给我们的提案（供应商说法）。'},
+        {type:'table',title:'Vervoe 对三个术语的使用方式',intro:'来自 Vervoe 2026 年 9 月的指南。',head:['术语','Vervoe 的定义','如何测量'],rows:[
+          ['AI literacy（AI 素养）','理解 AI 能做什么、在哪里会出错','知识测试和情景题'],
+          ['AI fluency（AI 流利度）','在真实工作任务中熟练使用 AI 工具','针对岗位的真实任务评估'],
+          ['AI readiness（AI 就绪度）','整个劳动力的水平，由上述两者综合得出','汇总人员技能证据，与岗位需求进行比较']]},
+        {type:'two',title:'观察',cols:[
+          {title:'包含的内容',items:['为特定岗位定制的任务，而非通用测试。','五项 AI 技能，包括检查 AI 输出和判断何时不应使用 AI。','一个前置咨询步骤（Skills Advisory），在测试前先确定标准。','同一份评估可用于新员工招聘和在职员工评估。','AI 评分，含每项技能得分和书面摘要。']},
+          {title:'不包含的内容',items:['未公开任何 AI 任务或题目示例。','其公开的 226 个岗位模板库中无现成 AI 评估。','AI 技能无固定长度、评分标准或基准。','未公布价格。','仅在雇主开启后才向参与者提供反馈。']}]}
+      ]},
+      {id:'company',title:'公司',blocks:[
+        {type:'kv',title:'概况',items:[['成立时间','2016 年，墨尔本，创始人 Omer Molad（CEO）和 David Weinberg（首席产品官）。'],['所有权/融资','私有企业。已知融资：2017 年 100 万美元，2018 年 SEEK 领投 350 万美元。一家数据聚合商报告 2019 年有 300 万美元融资。此后未发现新融资。'],['规模','Vervoe 未披露。一家聚合商显示 2024 年 10 月有 24 名员工。团队描述为全远程。'],['业务范围','"受到 2,000 多家全球公司信赖"；评估"使用数百万候选人数据验证"（供应商说法）。'],['其他产品','工作模拟、AI 筛选代理、认知测试、面试安排、背景调查和 Skills Advisory。']]},
+        {type:'kv',title:'商业模式',items:[['谁在购买','企业招聘和人力资源团队。AI 就绪度方面：首席人力资源官和转型负责人。'],['购买原因','用真实工作样本替代简历筛选。在 AI 方面：了解谁能真正使用 AI，包括招聘和在职员工。'],['收费方式','未公布；定价页面显示"请求报价"。新客户无自助试用。尚未向我们报价。'],['销售方式','销售主导的演示。向我们提议在一两个职能部门进行试点，从 Skills Advisory 会议开始。']]},
+        {type:'prose',title:'雇主信任的原因',html:ul(['Skills Advisory 由 Kasey Harboe Guentert 博士领导，她是职业心理学家，曾任职于 Airbnb、Meta、SHL 和 Korn Ferry。','其 AI 评分每年由第三方 Holistic AI 进行偏见审计（供应商说法；数据不可读）。','ISO 27001:2022 安全认证；数据存储在美国、欧盟或澳大利亚。未提及 SOC 2。','客户包括 Australia Post、Walmart Mexico、Dentsu、Bank of Queensland 和 Medibank。','Vervoe 告诉我们 Uber 在全球客服团队中使用该平台（供应商说法）。'])},
+        {type:'timeline',title:'信任建立过程',items:[['2016','在墨尔本成立。'],['2017','进入美国市场，获得 100 万美元融资。'],['2018','SEEK 领投 350 万美元融资。'],['2021','发布客户服务模拟器。'],['2025','AI 评估生成器（2 月）：从职位描述自动生成评估。'],['2026','年中推出 AI 技能和 AI 就绪度页面；8 月发布 Skills Advisory（含 AI 就绪度咨询）。']]},
+        {type:'kv',title:'组织架构',items:[['评估科学','Skills Advisory，由 Kasey Harboe Guentert 博士领导。Vervoe 还提到有内部评估和职业心理学团队（供应商说法）。'],['产品与技术','David Weinberg，联合创始人兼首席产品官。未找到独立的技术负责人。'],['商务','Nick Bailey，首席营收官。我们的联系人是亚太和 EMEA 销售总监。'],['市场与品牌','通过博客指南、网络研讨会、客户案例和自助产品导览进行推广。'],['市场负责人','Ashish Shetty，增长负责人。未找到首席市场官。']]},
+        {type:'prose',title:'待解问题',html:ul(['未公开任何 AI 产品名称、时长或样题。AI 页面最早出现在 2026 年中。','测试中是否内置 AI 工具，还是用户使用自己的工具，均未展示。','未公布任何可靠性或效度数据，无论是 AI 任务还是整体评估。','2019 年以来的融资和员工人数未公开。'])},
+        {type:'links',title:'公司来源',items:[['Vervoe：关于我们','https://vervoe.com/about/'],['新闻稿：Skills Advisory（2026 年 8 月）','https://vervoe.com/press/vervoe-launches-skills-advisory-and-intelligent-interview-scheduling-to-extend-skills-validation-across-the-hiring-process/'],['Startup Daily：SEEK 领投融资（2018）','https://www.startupdaily.net/2018/05/vervoe-seek-funding-recruitment/'],['Vervoe：信任与安全','https://vervoe.com/trust-and-security/'],['Vervoe：AI 偏见审计结果','https://vervoe.com/ai-bias-audit-results/'],['Vervoe：客户','https://vervoe.com/customers/'],['Vervoe：定价','https://vervoe.com/pricing/']]}
+      ]},
+      {id:'platform',title:'平台',blocks:[
+        {type:'steps',title:'参与者看到的界面',intro:'截图来自 Vervoe 客户服务评估的自助导览。"ACMi"是 Vervoe 在此导览中使用的虚构公司名称，不是独立供应商。深色框是导览说明。',items:[
+          {file:'tour/tour-01.jpg',title:'邀请',text:'雇主发送的欢迎信息，说明答题形式可以是选择题、文本或视频，可随时完成。'},
+          {file:'tour/tour-04.jpg',title:'须知',text:'默认须知要求不使用 ChatGPT 等 AI 工具，并说明会检查答案是否为复制或 AI 生成内容。'},
+          {file:'tour/tour-06.jpg',title:'逐题呈现',text:'每道题独占一页，带"保存并继续"按钮。右侧列表显示进度。'},
+          {file:'tour/tour-11.jpg',title:'限时工作模拟',text:'模拟帮助台收件箱，含工单、知识库和倒计时。参与者在 10 分钟内尽可能多地回复工单。'}]},
+        {type:'gallery',variant:'wide',title:'导览中的更多截图',limit:4,items:[tour(7,'选择题'),tour(8,'音频回答："电话模拟"'),tour(9,'视频回答，最长 3 分钟'),tour(10,'限时模拟开始'),tour(13,'选择回复模板'),tour(15,'知识库文章'),tour(2,'筛选问题'),tour(5,'麦克风和摄像头检查')]},
+        {type:'prose',title:'平台工作原理',html:ul(['雇主根据职位描述创建评估。Vervoe 生成器可生成最多四个技能组和 9 至 12 道题（供应商说法）。','题目类型：文本、音频、视频、选择题、数字、文件上传、打字测试、Google 或 Microsoft 文档、电子表格、演示文稿和模拟任务。','答案由 AI 按评分标准评分。招聘人员可以 0 至 10 分重新评分，这会优化该评估的评分模型。','题目和答案可使用任何语言；候选人界面为英文或西班牙文。','诚信检查：复制文本和 AI 内容标记、位置标记和题目打乱。摄像头截图和身份验证为付费选项。'])},
+        {type:'callout',html:'<b>AI 使用由雇主决定。</b>Vervoe 帮助中心提供两种示例措辞：一种要求独立完成，另一种允许使用 ChatGPT 等工具。导览展示的是前者。AI 就绪度评估中如何提供 AI 工具未有展示。'}
+      ]},
+      {id:'questions',title:'样题',blocks:[
+        {type:'figure',file:'site/four-questions.jpg',caption:'Vervoe 的 AI 就绪度框架：从招聘技能到劳动力映射再到影响建模的四个维度。评估任务围绕这些维度构建。'},
+        {type:'callout',html:'<b>未找到。</b>Vervoe 未公布任何 AI 任务示例。以下为其对任务的描述及通用题目格式。'},
+        {type:'chips',title:'五项 AI 技能',note:'来自 Vervoe 的 AI 技能评估页面。',items:[['提示词构建与迭代'],['输出评估与优化'],['AI 工作流整合'],['判断何时不应使用 AI'],['对 AI 生成内容的应用判断']]},
+        {type:'table',title:'Vervoe 列举的示例任务',intro:'来自 Vervoe 网站的单行描述。完整任务未公开。',head:['岗位','任务','对应技能'],rows:[
+          ['营销经理','撰写摘要，然后通过三轮优化改进提示词','提示词构建与迭代'],
+          ['营销经理','评审 AI 生成的竞品分析报告','输出评估与优化'],
+          ['营销经理','规划从 AI 草稿到人工审核的交接流程','AI 工作流整合'],
+          ['营销经理','应对涉及受限数据的场景','判断何时不应使用 AI'],
+          ['营销经理','编辑 AI 撰写的摘要以符合品牌调性','对 AI 生成内容的判断'],
+          ['数据分析师','检查 AI 生成的分析结果','输出评估'],
+          ['客户成功','借助 AI 起草客户回复','未注明']]},
+        {type:'prose',title:'Vervoe 对任务设计的建议',html:ul(['从实际岗位出发，而非通用 AI 话题。','提供真实任务、AI 工具访问权限和明确目标。','对产出和工具使用方式进行评分。','最重视判断力：能否识别 AI 输出中的错误或不完整之处？','每个结果可追溯到具体任务。'])},
+        {type:'steps',title:'通用题目格式',intro:'来自 Vervoe 客户服务评估导览。仅展示格式，非 AI 内容。',items:[
+          {file:'tour/tour-06.jpg',title:'书面回答',text:'一个简短工作情境和一个开放文本框。'},
+          {file:'tour/tour-07.jpg',title:'选择题',text:'一个客户问题配四种处理方式。'},
+          {file:'tour/tour-09.jpg',title:'视频回答',text:'列出要涵盖的要点，然后录制或上传最长三分钟的视频。'},
+          {file:'tour/tour-13.jpg',title:'模拟任务',text:'在模拟帮助台中，选择并发送每个工单的最佳回复。'}]}
+      ]},
+      {id:'report',title:'评估报告',blocks:[
+        {type:'figure',title:'AI 技能档案',file:'site/ai-skills-profile.jpg',caption:'Vervoe 展示的 AI 技能结果：五项技能各一个百分制分数，每个分数链接到产生该分数的任务。这是网站示意图，非真实报告。'},
+        {type:'steps',title:'雇主看到的内容',intro:'真实的"候选人卡片"，来自 Vervoe 帮助中心。姓名为 Vervoe 的示例数据。',items:[
+          {file:'help/card-header.jpg',title:'得分与排名',text:'总百分比和在所有参加同一评估的人中的排名，以及所用时间。'},
+          {file:'help/card-summary.jpg',title:'AI 摘要',text:'简短的书面总结，包含优势领域和改进空间。'},
+          {file:'help/card-skill-scores.jpg',title:'各技能得分',text:'每项技能一个条形图：80% 及以上为绿色，40% 至 79% 为橙色，低于 40% 为红色。"成就"显示在群组中的顶部或底部位置。'},
+          {file:'help/card-interview-questions.jpg',title:'建议面试问题',text:'根据候选人答案生成的后续面试问题。'},
+          {file:'help/card-answers.jpg',title:'每道答案及评分',text:'题目、答案和 AI 预估分数。审阅者可以 0 至 10 分确认或修改评分。'}]},
+        {type:'steps',title:'参与者可收到的内容',intro:'通过电子邮件发送的 PDF"成绩单"，仅在雇主开启反馈功能后发送。来自 Vervoe 帮助中心。',items:[
+          {file:'help/feedback-p1.jpg',title:'摘要页',text:'用一句话说明最强和最弱技能，每项技能一个条形图，以及在低、中、高曲线上的总体位置。'},
+          {file:'help/feedback-p2.jpg',title:'各技能分布曲线',text:'每项技能在低、中、高等级中的位置，与参加同一评估的其他人进行比较。'}]},
+        {type:'prose',title:'评分机制',html:ul(['分数为相对分数：与参加同一评估的其他人进行比较。','雇主可以选择发送或不发送含排名的反馈。','反馈默认关闭，在评估关闭时或最后一次完成后 3 至 30 天发送。','Vervoe 表示其评分由第三方 Holistic AI 进行偏见审计（供应商说法）。'])},
+        {type:'figure',title:'群组视图',file:'site/employer-outputs.jpg',caption:'Vervoe 展示的排名、技能组得分和面试官简报示意图。这是网站示意图。'},
+        {type:'callout',html:'<b>未找到。</b>真实的 AI 就绪度报告、劳动力级别的就绪度报告，以及任何固定的 AI 技能等级或基准。'}
+      ]},
+      {id:'takeaways',title:'讨论要点',blocks:[
+        {type:'two',title:'供团队权衡',cols:[
+          {title:'此处看到的思路',items:['在特定岗位的任务中测试 AI 技能，而非作为独立科目。','"判断何时不应使用 AI"作为一项独立技能。','对 AI 输出的判断力比提示词编写更受重视。','在创建任何测试之前，先为每个职能部门定义标准。','同一份评估可用于招聘和在职员工。','每个分数可追溯到产生该分数的具体任务。']},
+          {title:'待讨论的问题',items:['按岗位定制还是统一测试：哪种更适合我们的目的？','谁来为每个职能部门定义"优秀 AI 能力"？','每个岗位评估不同，分数之间如何具有可比性？','分数是相对于其他测试者的：这是否足够，还是需要固定标准？','参与者是否应始终获得反馈？']}]}
+      ]},
+      {id:'sources',title:'来源',blocks:[
+        {type:'links',items:[
+          ['Vervoe 给我们的提案："Building AI capability"（在 case-studies/vervoe 中）','https://vervoe.com/','四张幻灯片加一封电子邮件，2026 年 10 月；未在此完整发布'],
+          ['Vervoe：招聘 AI 技能评估','https://vervoe.com/ai-skills-assessment/'],
+          ['Vervoe：企业劳动力 AI 就绪度','https://vervoe.com/ai-readiness/'],
+          ['Vervoe 指南：AI 就绪度评估（2026 年 10 月）','https://vervoe.com/ai-readiness-assessment/'],
+          ['Vervoe 指南：AI 素养、AI 流利度和 AI 就绪度（2026 年 9 月）','https://vervoe.com/ai-literacy-vs-ai-fluency-vs-ai-readiness/'],
+          ['Vervoe：自助产品导览','https://vervoe.com/features/product-demos/'],
+          ['帮助中心：解读候选人卡片','https://help.vervoe.com/hc/en-us/articles/360056630272-Interpreting-Candidate-Cards-and-Results-in-Vervoe'],
+          ['帮助中心：候选人反馈','https://help.vervoe.com/hc/en-us/articles/22667146745748-Enabling-the-Candidate-Feedback-Feature'],
+          ['帮助中心：向候选人传达 AI 使用期望','https://help.vervoe.com/hc/en-us/articles/39391539186580-Communicating-AI-Expectations-to-Candidates'],
+          ['帮助中心：防作弊功能','https://help.vervoe.com/hc/en-us/articles/36678288677908'],
+          ['Vervoe：如何使用 AI（LLM 信息页面）','https://vervoe.com/llm-info/'],
+          ['YouTube：Vervoe 工作原理（2:08，2026 年 4 月）','https://www.youtube.com/watch?v=CLSwAi9Yaaw','通用平台介绍；未找到关于 AI 评估的视频']]},
+        {type:'prose',html:ul(['关于 AI 评估本身的所有内容均为 Vervoe 的描述。尚未看到任何 AI 任务、AI 报告或价格。','平台截图来自客户服务评估的导览，非 AI 评估。'])}
+      ]}
+      ]
+    }
   };
 })();
