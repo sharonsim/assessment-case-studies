@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Assessment Case Studies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a review dossier. Vendor cards on the home page; each case study opens with the same neutral at-a-glance facts (no ratings),
+   then the same four sections for every vendor: platform, sample questions, assessment report, takeaways. */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --sunk:#e8eeec; --fg:#12201e; --muted:#536563; --line:#d4dedb;
+  --accent:#0a6a60; --accent-soft:#dcefeb; --band:#0c2f2b; --band-fg:#eef7f5; --band-muted:#a9c9c3;
+  --good:#17784a; --good-soft:#dbf2e5; --mid:#9a5a00; --mid-soft:#fbecd0; --poor:#b0362e; --poor-soft:#fbe2df;
+  --low:#8fb8d8; --mod:#2f6fd0; --high:#12305e; --shadow:0 1px 2px rgba(16,40,36,.06),0 6px 20px rgba(16,40,36,.06);
+  --cat-readiness:#2563eb; --cat-readiness-soft:#dbeafe;
+  --cat-literacy:#0891b2; --cat-literacy-soft:#cffafe;
+  --cat-fluency:#059669; --cat-fluency-soft:#d1fae5;
+  --cat-proficiency:#7c3aed; --cat-proficiency-soft:#ede9fe;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1514; --surface:#15201f; --sunk:#1c2a28; --fg:#e5eeec; --muted:#9db0ad; --line:#2a3b38;
+  --accent:#5acbbb; --accent-soft:#17352f; --band:#0a2421; --band-fg:#e9f5f2; --band-muted:#8fb3ad;
+  --good:#63d39a; --good-soft:#143524; --mid:#f0b45f; --mid-soft:#3a2c13; --poor:#f28b82; --poor-soft:#3d1c19;
+  --low:#5f86a6; --mod:#6ea3f5; --high:#c9dcff;
+  --cat-readiness:#60a5fa; --cat-readiness-soft:#1e3a5f;
+  --cat-literacy:#22d3ee; --cat-literacy-soft:#164e63;
+  --cat-fluency:#34d399; --cat-fluency-soft:#064e3b;
+  --cat-proficiency:#a78bfa; --cat-proficiency-soft:#2e1065;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1514; --surface:#15201f; --sunk:#1c2a28; --fg:#e5eeec; --muted:#9db0ad; --line:#2a3b38;
+  --accent:#5acbbb; --accent-soft:#17352f; --band:#0a2421; --band-fg:#e9f5f2; --band-muted:#8fb3ad;
+  --good:#63d39a; --good-soft:#143524; --mid:#f0b45f; --mid-soft:#3a2c13; --poor:#f28b82; --poor-soft:#3d1c19;
+  --low:#5f86a6; --mod:#6ea3f5; --high:#c9dcff;
+  --cat-readiness:#60a5fa; --cat-readiness-soft:#1e3a5f;
+  --cat-literacy:#22d3ee; --cat-literacy-soft:#164e63;
+  --cat-fluency:#34d399; --cat-fluency-soft:#064e3b;
+  --cat-proficiency:#a78bfa; --cat-proficiency-soft:#2e1065;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.brand{font:600 16px var(--display);margin-right:auto;text-decoration:none;color:var(--fg)}
+.brand small{display:block;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav a{font-weight:500;font-size:14px;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.jump{font:500 14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:220px}
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .wrap{padding-block:34px 30px;display:flex;flex-direction:column;gap:12px}
+.hero h1{font-size:clamp(28px,4.6vw,42px)}
+.hero .eyebrow{color:var(--band-muted)}
+.hero .lead{color:var(--band-muted);font-size:17px;max-width:66ch;margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+main{padding-block:26px 64px;display:flex;flex-direction:column;gap:26px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.flag{background:var(--mid-soft);color:var(--mid)}
+.cat{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.cat-readiness{background:var(--cat-readiness-soft);color:var(--cat-readiness)}
+.cat-literacy{background:var(--cat-literacy-soft);color:var(--cat-literacy)}
+.cat-fluency{background:var(--cat-fluency-soft);color:var(--cat-fluency)}
+.cat-proficiency{background:var(--cat-proficiency-soft);color:var(--cat-proficiency)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.good{color:var(--good);background:var(--good-soft)} .mid{color:var(--mid);background:var(--mid-soft)} .poor{color:var(--poor);background:var(--poor-soft)}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{font-size:14px;font-family:var(--body);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card p{margin:0}
+.fitline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:600 20px var(--display)}
+.sc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.sc li>span:first-child{color:var(--muted)}
+.sc li:first-child{border-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fact{background:var(--surface);padding:14px 16px;min-width:0}
+.fact b{display:block;font:600 22px var(--display);font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--sunk);border-radius:999px;width:fit-content;max-width:100%}
+.tabs button{font:500 14px var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--fg);background:var(--surface);box-shadow:var(--shadow)}
+.panel{display:flex;flex-direction:column;gap:28px}
+.block{display:flex;flex-direction:column;gap:12px;min-width:0}
+.block h2{font-size:22px}
+.block h3{font-size:17px}
+.prose{max-width:68ch} .prose p{margin:0 0 10px} .prose ul{margin:0;padding-left:20px} .prose li{margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.callout{background:var(--mid-soft);border-radius:var(--r);padding:12px 16px;max-width:76ch;font-size:15px}
+.callout b{color:var(--mid)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:8px;min-width:0}
+.steps h3{font-size:16px}
+.steps h3::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-right:8px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.shot{display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sunk);cursor:zoom-in;width:100%;box-shadow:var(--shadow)}
+.shot img{display:block;width:100%;height:auto}
+.figure{margin:0;display:flex;flex-direction:column;gap:6px;max-width:860px}
+.figure figcaption,.gallery figcaption{font-size:13px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.gallery img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.gallery.doc img{aspect-ratio:1/1.414}
+.more{align-self:flex-start;font:600 14px var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+tbody th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);min-width:150px;white-space:normal}
+.bars{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;max-width:640px;box-shadow:var(--shadow)}
+.bar-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr auto;gap:12px;align-items:center;font-size:14px}
+.track{height:10px;border-radius:5px;background:var(--sunk);overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px}
+.bar-row b{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.two .card ul{margin:0;padding-left:20px} .two .card li{margin-bottom:8px}
+.two .card h3{font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.chips b{font-variant-numeric:tabular-nums;color:var(--accent);margin-left:6px}
+.controls{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.controls input[type=search]{font:400 15px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;flex:1 1 220px;min-width:0;max-width:340px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:500 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+.vendors{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.vendor{text-decoration:none;color:inherit;gap:12px}
+.vendor:hover{border-color:var(--accent)}
+.vendor h3{font-size:22px}
+.vendor .sub{color:var(--muted);font-size:14px;margin:0}
+.vendor .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vendor .sc li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);padding:6px 0;font-size:13px}
+.vendor .go{font-weight:600;font-size:14px;color:var(--accent)}
+.pick{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pick input{width:16px;height:16px;accent-color:var(--accent)}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:780px}
+.tl li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tl li:first-child{border-top:0}
+.tl b{font:600 15px var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.kv{max-width:860px}
+.kv li{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);font-size:15px;padding:10px 0}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.links span{color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-weight:500}
+.pager a{text-decoration:none}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(6,12,11,.94);display:grid;grid-template-rows:auto 1fr auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
+.lb .stage{min-height:0;display:grid}
+.lb p{color:#e4edeb;margin:0;text-align:center;font-size:14px;padding:8px}
+.lb .ctl{display:flex;justify-content:space-between;gap:8px}
+.lb button{font:600 14px var(--body);color:#e4edeb;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+/* Framework analysis page */
+.fw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.hm{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.hm table{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.hm th{font-size:11px;padding:7px 8px;text-align:center;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hm td{text-align:center;padding:7px 8px;border-radius:6px;font-weight:600;font-size:12px}
+.hm tbody th{text-align:left;font-weight:600;font-size:13px;color:var(--fg);padding:7px 10px;white-space:nowrap;text-transform:none;letter-spacing:0}
+.hm-2{background:var(--accent-soft);color:var(--accent)}
+.hm-1{background:var(--mid-soft);color:var(--mid)}
+.hm-0{background:var(--sunk);color:var(--muted)}
+.fw-leg{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:8px}
+.fw-leg b{display:inline-block;width:14px;height:11px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.fw-bars{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;max-width:640px;box-shadow:var(--shadow)}
+.fw-bar{display:grid;grid-template-columns:minmax(180px,2fr) 3fr auto;gap:12px;align-items:center;font-size:13px}
+.fw-bar .track{height:10px;border-radius:5px;background:var(--sunk);overflow:hidden}
+.fw-bar .track i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.fw-bar b{font-variant-numeric:tabular-nums;min-width:48px;text-align:right;font-size:13px}
+.fw-gaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:76ch}
+.fw-gaps li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.fw-gaps li:first-child{border-top:0}
+@media (max-width:520px){.hm table{font-size:11px} .hm th,.hm td{padding:5px 4px} .fw-bar{grid-template-columns:1fr auto;font-size:12px} .fw-bar .track{grid-column:1/-1;order:3}}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-block:18px}
+@media (max-width:520px){.sc li,.vendor .sc li{grid-template-columns:1fr;gap:2px}}
+@media (max-width:520px){.bar-row{grid-template-columns:1fr auto}.bar-row .track{grid-column:1/-1;order:3}}
+</style>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#overview"><small>Internal review · confidential</small>Assessment Case Studies</a>
+  <nav class="nav" id="nav" aria-label="Case studies"></nav>
+</div></div>
+<div id="hero"></div>
+<div class="wrap"><main id="app"></main>
+<footer>Scope: AI readiness, AI literacy, AI fluency and AI proficiency assessments for non-technical roles. Descriptive only; evaluation is left to the review team. Vendor screens and reports belong to their owners and are shown for internal evaluation only.</footer></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="ctl"><button id="lbPrev" type="button">Previous</button><button id="lbClose" type="button">Close</button><button id="lbNext" type="button">Next</button></div>
+  <div class="stage"><img id="lbImg" alt=""></div><p id="lbCap"></p>
+</div>
+
+<script>window.CASES = window.CASES || {};</script>
+<!--cases:start-->
+<script src="case-studies/aisa/data.js"></script>
+<script src="case-studies/aon/data.js"></script>
+<script src="case-studies/bryq/data.js"></script>
+<script src="case-studies/canditech/data.js"></script>
+<script src="case-studies/codesignal/data.js"></script>
+<script src="case-studies/codility/data.js"></script>
+<script src="case-studies/harver/data.js"></script>
+<script src="case-studies/imocha/data.js"></script>
+<script src="case-studies/maki/data.js"></script>
+<script src="case-studies/mercer/data.js"></script>
+<script src="case-studies/shl/data.js"></script>
+<script src="case-studies/testgorilla/data.js"></script>
+<script src="case-studies/vervoe/data.js"></script>
+<!--cases:end-->
+<script>
+(function(){
+  var C=window.CASES, app=document.getElementById('app'), nav=document.getElementById('nav'), hero=document.getElementById('hero');
+  var cases=Object.keys(C).map(function(s){return C[s]}).sort(function(a,b){return (a.order||99)-(b.order||99)||a.name.localeCompare(b.name)});
+  var h=function(t,a,k){var e=document.createElement(t);if(a)for(var x in a){if(x==='html')e.innerHTML=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){if(c)e.appendChild(c)});return e};
+  var mem={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var RATE={Strong:'good',Partial:'mid',Weak:'poor'};
+  var pill=function(r,label){return h('span',{'class':'pill '+(RATE[r]||'mid'),text:label||r})};
+  var CAT_KEY={'AI readiness':'readiness','AI literacy':'literacy','AI fluency':'fluency','AI proficiency':'proficiency'};
+  var catBadge=function(c){var k=CAT_KEY[(c||'').trim()];return k?h('span',{'class':'cat cat-'+k,text:c}):null};
+  var shots=[], idx=0, lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  function show(i){idx=(i+shots.length)%shots.length;lbImg.src=shots[idx].src;lbImg.alt=shots[idx].cap;lbCap.textContent=shots[idx].cap+'  ('+(idx+1)+' of '+shots.length+')';lb.hidden=false}
+  function shot(base,g){var src=base+g.file,i=shots.length;shots.push({src:src,cap:g.label});var b=h('button',{type:'button','class':'shot','aria-label':'Enlarge: '+g.label},[h('img',{src:src,alt:g.label,loading:'lazy'})]);b.onclick=function(){show(i)};return b}
+  document.getElementById('lbClose').onclick=function(){lb.hidden=true};
+  document.getElementById('lbPrev').onclick=function(){show(idx-1)};
+  document.getElementById('lbNext').onclick=function(){show(idx+1)};
+  lb.onclick=function(e){if(e.target===lb||e.target.className==='stage')lb.hidden=true};
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var band=function(v){return v>=7?'var(--high)':v>=5?'var(--mod)':'var(--low)'};
+  function glance(c){return h('ul',{'class':'sc'},(c.glance||[]).map(function(s){return h('li',null,[h('span',{text:s[0]}),h('span',{text:s[1]})])}))}
+
+  var R={
+    prose:function(b){return h('div',{'class':'prose',html:b.html})},
+    callout:function(b){return h('div',{'class':'callout',html:b.html})},
+    facts:function(b){return h('div',{'class':'facts'},b.items.map(function(f){return h('div',{'class':'fact'},[h('b',{text:f[0]}),h('span',{text:f[1]})])}))},
+    steps:function(b,base){return h('ol',{'class':'steps'},b.items.map(function(s){return h('li',null,[s.file?shot(base,{file:s.file,label:s.title}):null,h('h3',{text:s.title}),h('p',{html:s.text})])}))},
+    figure:function(b,base){return h('figure',{'class':'figure'},[shot(base,{file:b.file,label:b.caption}),h('figcaption',{text:b.caption})])},
+    gallery:function(b,base){var lim=b.limit||b.items.length,g=h('div',{'class':'gallery '+(b.variant||'')}),w=h('div',{'class':'block'},[g]);
+      b.items.forEach(function(it,i){var f=h('figure',null,[shot(base,it),h('figcaption',{text:it.label})]);if(i>=lim)f.hidden=true;g.appendChild(f)});
+      if(b.items.length>lim){var m=h('button',{type:'button','class':'more',text:'Show all '+b.items.length+' screens'});m.onclick=function(){[].forEach.call(g.children,function(f){f.hidden=false});m.remove()};w.appendChild(m)}return w},
+    table:function(b){var t=h('table');if(b.head)t.appendChild(h('thead',null,[h('tr',null,b.head.map(function(x){return h('th',{text:x})}))]));t.appendChild(h('tbody',null,b.rows.map(function(r){return h('tr',null,r.map(function(c,i){return i===0&&b.rowHead?h('th',{html:c,scope:'row'}):h('td',{html:String(c)})}))})));return h('div',{'class':'tw'},[t])},
+    bars:function(b){var w=h('div',{'class':'bars'},b.items.map(function(r){var i=h('i');i.style.width=(r[1]/b.max*100)+'%';i.style.background=band(r[1]);return h('div',{'class':'bar-row'},[h('span',{text:r[0]}),h('div',{'class':'track'},[i]),h('b',{text:r[1]+' / '+b.max})])}));w.appendChild(h('div',{'class':'legend',html:'<span><i style="background:var(--low)"></i>Low 1 to 4</span><span><i style="background:var(--mod)"></i>Moderate 5 to 6</span><span><i style="background:var(--high)"></i>High 7 to 10</span>'}));return w},
+    two:function(b){return h('div',{'class':'two'},b.cols.map(function(c){return h('div',{'class':'card'},[h('h3',{text:c.title}),h('ul',null,c.items.map(function(x){return h('li',{html:x})}))])}))},
+    chips:function(b){return h('ul',{'class':'chips'},b.items.map(function(c){return h('li',{html:c[0]+(c[1]!=null?'<b>'+c[1]+'</b>':'')})}))},
+    timeline:function(b){return h('ul',{'class':'tl'},b.items.map(function(t){return h('li',null,[h('b',{text:t[0]}),h('span',{html:t[1]})])}))},
+    kv:function(b){return h('ul',{'class':'sc kv'},b.items.map(function(t){return h('li',null,[h('span',{text:t[0]}),h('span',{html:t[1]})])}))},
+    links:function(b){return h('ul',{'class':'links'},b.items.map(function(l){return h('li',null,[h('a',{href:l[1],target:'_blank',rel:'noopener',text:l[0]}),l[2]?h('span',{text:' · '+l[2]}):null])}))}
+  };
+  function block(b,base){var kids=[];if(b.title)kids.push(h(b.sub?'h3':'h2',{text:b.title}));if(b.intro)kids.push(h('p',{'class':'note',html:b.intro}));kids.push(R[b.type](b,base));if(b.note)kids.push(h('p',{'class':'note',html:b.note}));return h('section',{'class':'block'},kids)}
+
+  var state={q:'',ev:'All',cat:'All',picked:null};
+  var CATS=['All','AI readiness','AI literacy','AI fluency','AI proficiency'];
+  function hub(){
+    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:'Competitor research'}),h('h1',{text:'AI readiness, literacy, fluency and proficiency assessments for non-technical roles'}),h('p',{'class':'lead',text:'One market case study per vendor, each in the same order: the platform, sample questions and the assessment report. Facts only, for the team to evaluate.'})])]));
+    if(!state.picked)state.picked=cases.slice(0,3).map(function(c){return c.slug});
+    var evs=['All'];cases.forEach(function(c){if(c.evidence&&evs.indexOf(c.evidence)<0)evs.push(c.evidence)});
+    var search=h('input',{type:'search',id:'vendorSearch',placeholder:'Search vendors','aria-label':'Search vendors'});search.value=state.q;
+    var catFilters=h('div',{'class':'filters',role:'group','aria-label':'Filter by category'});
+    var evFilters=h('div',{'class':'filters',role:'group','aria-label':'Filter by evidence'}), count=h('span',{'class':'count'});
+    var grid=h('div',{'class':'vendors'}), detail=h('section',{'class':'block'});
+    app.appendChild(h('div',{'class':'controls'},[search,catFilters,count]));app.appendChild(h('div',{'class':'controls',style:'margin-top:-14px'},[evFilters]));app.appendChild(grid);app.appendChild(detail);
+    function drawFilters(){
+      catFilters.textContent='';CATS.forEach(function(ct){var k=CAT_KEY[ct];var cls='';if(state.cat===ct&&k)cls=' cat-'+k;var b=h('button',{type:'button',text:ct,'aria-pressed':String(state.cat===ct)});if(cls)b.className+=cls;b.onclick=function(){state.cat=ct;drawFilters();draw()};catFilters.appendChild(b)});
+      evFilters.textContent='';evs.forEach(function(e){var b=h('button',{type:'button',text:e,'aria-pressed':String(state.ev===e)});b.onclick=function(){state.ev=e;drawFilters();draw()};evFilters.appendChild(b)})
+    }
+    function match(c){if(state.cat!=='All'&&c.category!==state.cat)return false;if(state.ev!=='All'&&c.evidence!==state.ev)return false;if(!state.q)return true;return JSON.stringify([c.name,c.product,c.summary,c.category,c.compare]).toLowerCase().indexOf(state.q.toLowerCase())>=0}
+    function draw(){
+      var list=cases.filter(match);count.textContent=list.length+' of '+cases.length+' vendors';grid.textContent='';
+      if(!list.length)grid.appendChild(h('div',{'class':'empty',text:'No vendor matches. Clear the search or choose All.'}));
+      list.forEach(function(c){
+        var cb=h('input',{type:'checkbox',id:'pick-'+c.slug});cb.checked=state.picked.indexOf(c.slug)>=0;
+        cb.onchange=function(){var i=state.picked.indexOf(c.slug);if(i>=0)state.picked.splice(i,1);else{state.picked.push(c.slug);if(state.picked.length>4){var d=state.picked.shift(),o=document.getElementById('pick-'+d);if(o)o.checked=false}}drawDetail()};
+        var card=h('div',{'class':'card vendor'},[
+          h('div',{'class':'top'},[h('div',null,[h('h3',null,[h('a',{href:'#'+c.slug,text:c.name,style:'color:inherit;text-decoration:none'})]),h('p',{'class':'sub',text:c.product})]),catBadge(c.category)]),
+          h('p',{text:c.summary}),glance(c),
+          h('div',{'class':'top'},[h('a',{'class':'go',href:'#'+c.slug,text:'Open case study'}),h('label',{'class':'pick','for':'pick-'+c.slug},[cb,h('span',{text:'Compare'})])]),
+          h('span',{'class':'badge'+(c.evidence==='First-hand'?'':' flag'),text:'Evidence: '+(c.evidence||'to do'),style:'align-self:flex-start'})]);
+        grid.appendChild(card)});
+    }
+    function drawDetail(){
+      var sel=cases.filter(function(c){return state.picked.indexOf(c.slug)>=0});detail.textContent='';detail.appendChild(h('h2',{text:'Compare side by side'}));
+      detail.appendChild(h('p',{'class':'note',text:'Tick "Compare" on up to four vendors. Showing '+(sel.length?sel.map(function(c){return c.name}).join(', '):'none')+'.'}));
+      if(!sel.length)return;var keys=[];sel.forEach(function(c){Object.keys(c.compare||{}).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+      detail.appendChild(R.table({rowHead:true,head:[''].concat(sel.map(function(c){return c.name})),rows:keys.map(function(k){return [k].concat(sel.map(function(c){return (c.compare||{})[k]||'Not yet reviewed'}))})}));
+    }
+    search.oninput=function(){state.q=search.value;draw()};
+    drawFilters();draw();drawDetail();
+  }
+  function casePage(c){
+    var base='case-studies/'+c.slug+'/';
+    var heroBadges=(c.badges||[]).map(function(x){return h('span',{'class':'badge'+(x[1]?' flag':''),text:x[0]})});var cb=catBadge(c.category);if(cb)heroBadges.unshift(cb);
+    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[h('div',{'class':'eyebrow',text:'Case study'}),h('h1',{text:c.name}),h('p',{'class':'lead',text:c.product+'. '+c.summary}),h('div',{'class':'badges'},heroBadges)])]));
+    if(c.glance)app.appendChild(h('div',{'class':'verdict'},[h('div',{'class':'card'},[h('h2',{text:'At a glance'}),glance(c)])]));
+    if(c.facts)app.appendChild(R.facts({items:c.facts}));
+    var key='tab-'+c.slug, cur=mem.get(key); if(!c.tabs.some(function(t){return t.id===cur}))cur=c.tabs[0].id;
+    var tabs=h('div',{'class':'tabs',role:'tablist'}), panel=h('div',{'class':'panel',role:'tabpanel'});
+    function open(id){cur=id;mem.set(key,id);[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});panel.textContent='';shots=[];c.tabs.filter(function(t){return t.id===id})[0].blocks.forEach(function(b){panel.appendChild(block(b,base))})}
+    c.tabs.forEach(function(t){var b=h('button',{type:'button',role:'tab',text:t.title});b.dataset.id=t.id;b.onclick=function(){open(t.id)};tabs.appendChild(b)});
+    app.appendChild(tabs);app.appendChild(panel);open(cur);
+    var i=cases.indexOf(c),pv=cases[i-1],nx=cases[i+1];app.appendChild(h('div',{'class':'pager'},[pv?h('a',{href:'#'+pv.slug,text:'Previous: '+pv.name}):h('a',{href:'#overview',text:'All vendors'}),nx?h('a',{href:'#'+nx.slug,text:'Next: '+nx.name}):h('a',{href:'#overview',text:'All vendors'})]));
+  }
+  // ---- Framework analysis data ----
+  var FW_DIM=[
+    {name:'AI knowledge',desc:'Understanding what AI is, how it works and its limits',
+     v:{mercer:2,canditech:2,codility:0,shl:0,aon:2,codesignal:2,vervoe:1,testgorilla:2,imocha:2,maki:1,bryq:1,harver:1}},
+    {name:'Prompt writing',desc:'Ability to instruct AI tools effectively',
+     v:{mercer:1,canditech:2,codility:1,shl:0,aon:0,codesignal:2,vervoe:2,testgorilla:2,imocha:2,maki:2,bryq:2,harver:1}},
+    {name:'Output evaluation',desc:'Checking, verifying and correcting AI-generated work',
+     v:{mercer:1,canditech:2,codility:2,shl:1,aon:1,codesignal:2,vervoe:2,testgorilla:2,imocha:1,maki:2,bryq:2,harver:2}},
+    {name:'Ethical judgment',desc:'Privacy, bias, disclosure and knowing when not to use AI',
+     v:{mercer:2,canditech:1,codility:0,shl:0,aon:2,codesignal:1,vervoe:1,testgorilla:2,imocha:2,maki:2,bryq:2,harver:1}},
+    {name:'Workplace application',desc:'Performing real work tasks from the job, with AI tools',
+     v:{mercer:0,canditech:2,codility:2,shl:0,aon:1,codesignal:2,vervoe:2,testgorilla:2,imocha:1,maki:2,bryq:2,harver:2}},
+    {name:'Behavioural traits',desc:'Openness, adaptability, learning agility and willingness to change',
+     v:{mercer:2,canditech:0,codility:0,shl:2,aon:2,codesignal:0,vervoe:0,testgorilla:2,imocha:0,maki:1,bryq:0,harver:2}}
+  ];
+  var FW_FMT=[
+    ['Multiple-choice quiz',{mercer:1,canditech:1,codility:0,shl:0,aon:1,codesignal:0,vervoe:1,testgorilla:1,imocha:1,maki:0,bryq:0,harver:0}],
+    ['Scenario or situational',{mercer:1,canditech:1,codility:1,shl:0,aon:1,codesignal:1,vervoe:1,testgorilla:1,imocha:1,maki:1,bryq:1,harver:1}],
+    ['Written answer',{mercer:0,canditech:1,codility:1,shl:0,aon:0,codesignal:1,vervoe:1,testgorilla:0,imocha:0,maki:0,bryq:0,harver:0}],
+    ['Prompt writing with live AI',{mercer:0,canditech:1,codility:0,shl:0,aon:0,codesignal:1,vervoe:1,testgorilla:0,imocha:0,maki:0,bryq:1,harver:0}],
+    ['Self-rating or personality',{mercer:1,canditech:0,codility:0,shl:1,aon:1,codesignal:0,vervoe:0,testgorilla:0,imocha:0,maki:0,bryq:0,harver:0}],
+    ['Spoken or video answer',{mercer:0,canditech:1,codility:0,shl:0,aon:0,codesignal:1,vervoe:1,testgorilla:1,imocha:0,maki:1,bryq:0,harver:0}],
+    ['Work simulation',{mercer:0,canditech:1,codility:1,shl:0,aon:0,codesignal:1,vervoe:1,testgorilla:1,imocha:0,maki:1,bryq:1,harver:1}],
+    ['Picture puzzles',{mercer:1,canditech:0,codility:0,shl:0,aon:0,codesignal:0,vervoe:0,testgorilla:0,imocha:0,maki:0,bryq:0,harver:0}]
+  ];
+  var FW_TERMS=[
+    ['AI readiness','SHL, Aon, Vervoe, iMocha, Harver','Where a workforce stands on willingness and ability to work with AI'],
+    ['AI literacy','Canditech, CodeSignal, Aon, iMocha','Understanding what AI can do, its limits and risks'],
+    ['AI fluency','CodeSignal, Vervoe, TestGorilla, Bryq, Harver','Practical proficiency using AI tools on real work tasks'],
+    ['AI proficiency','Maki, Bryq','Applied ability in realistic scenarios, beyond factual knowledge'],
+    ['AI agility','Mercer','Openness to AI, using tools well and judging output'],
+    ['AI skills','Canditech, Codility, CodeSignal, TestGorilla, iMocha','Catch-all for the ability to work with AI in a job']
+  ];
+  var FW_TOPICS=[
+    ['Fact-checking, hallucination and errors',11],
+    ['What AI is and what it cannot do',9],
+    ['Improving and iterating prompts',10],
+    ['Data privacy and consent',8],
+    ['Bias in training data and outputs',8],
+    ['Ethical disclosure and transparency',7],
+    ['Choosing the right tool for the task',8],
+    ['Data literacy and interpretation',6],
+    ['Workflow integration with AI',7],
+    ['Learning agility and adapting to new tools',5]
+  ];
+  function frameworkPage(){
+    hero.appendChild(h('div',{'class':'hero'},[h('div',{'class':'wrap'},[
+      h('div',{'class':'eyebrow',text:'Cross-vendor analysis'}),
+      h('h1',{text:'How to dissect an AI assessment'}),
+      h('p',{'class':'lead',text:'A framework distilled from '+cases.length+' case studies: six dimensions of AI capability, three assessment approaches and the patterns that matter for non-technical workers.'})])]));
+    app.appendChild(R.facts({items:[[String(cases.length),'vendor case studies'],['6','capability dimensions'],['4','design approaches'],['6','terms vendors use'],['4','put AI tools in the test']]}));
+    // Terms
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Six terms, one market'}),h('p',{'class':'note',text:'Vendors use different words for overlapping products. No two define these the same way.'}),R.table({head:['Term','Used by','What they mean'],rows:FW_TERMS,rowHead:true})]));
+    // Category progression
+    var catData=[
+      {cat:'AI readiness',key:'readiness',who:'Mercer, SHL, iMocha',desc:'Awareness and willingness. Do people understand what AI is and are they open to using it? Measured through self-report, personality inventories and knowledge quizzes.',n:cases.filter(function(c){return c.category==='AI readiness'}).length},
+      {cat:'AI literacy',key:'literacy',who:'Aon',desc:'Understanding and judgement. Can people explain how AI works, its limits and risks? Measured through knowledge tests and situational questions.',n:cases.filter(function(c){return c.category==='AI literacy'}).length},
+      {cat:'AI fluency',key:'fluency',who:'Canditech, CodeSignal, Vervoe, TestGorilla, Bryq, Harver',desc:'Practical use. Can people use AI tools effectively on real work tasks? Measured through simulations, prompt writing and work samples.',n:cases.filter(function(c){return c.category==='AI fluency'}).length},
+      {cat:'AI proficiency',key:'proficiency',who:'Codility, Maki',desc:'Mastery and integration. Can people optimise AI workflows, troubleshoot tools and drive impact? Measured through complex simulations and behavioural assessment.',n:cases.filter(function(c){return c.category==='AI proficiency'}).length}
+    ];
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Four categories: a progression'}),h('p',{'class':'note',text:'We mapped each vendor to the category that best describes what their assessment primarily measures. The progression goes from awareness to mastery.'}),h('div',{'class':'fw-cards'},catData.map(function(cd){return h('div',{'class':'card',style:'border-top:3px solid var(--cat-'+cd.key+')'},[h('div',{style:'display:flex;justify-content:space-between;align-items:center'},[h('h3',{text:cd.cat}),h('span',{'class':'cat cat-'+cd.key,text:cd.n+' vendor'+(cd.n!==1?'s':'')})]),h('p',{text:cd.desc}),h('p',{'class':'note',text:cd.who})])}))]));
+    // Four approaches
+    var archs=[
+      {t:'Self-report',who:'SHL, Mercer (personality), Aon (behaviour)',d:'Infer AI readiness from how people describe their work habits. Fast but indirect: no evidence of what the person can actually do with AI.',ev:'What people say about themselves',tm:'15 to 30 min'},
+      {t:'Knowledge quiz',who:'Mercer (AI part), Canditech (quiz), Aon (AI part), iMocha, TestGorilla',d:'Test what people know about AI through multiple-choice and situational questions. Checks knowing, not doing.',ev:'What people know',tm:'9 to 30 min'},
+      {t:'Situational judgement',who:'Bryq (SJT), Maki, Harver, TestGorilla (AI interview)',d:'Present realistic workplace scenarios and score which course of action the person chooses. Closer to doing than a quiz, but still hypothetical.',ev:'What people would do',tm:'8 to 17 min'},
+      {t:'Performance task',who:'Canditech (tasks), Codility, CodeSignal, Vervoe, Bryq (simulation)',d:'Give people a realistic task with AI tools and score what they produce. The only approach that shows what someone can do.',ev:'What people can do',tm:'15 to 60 min'}
+    ];
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Four approaches to assessment'}),h('p',{'class':'note',text:'Most vendors mix approaches. The question is which layer carries the most weight.'}),h('div',{'class':'fw-cards'},archs.map(function(ar){return h('div',{'class':'card'},[h('h3',{text:ar.t}),h('p',{text:ar.d}),h('ul',{'class':'sc'},[h('li',null,[h('span',{text:'Vendors'}),h('span',{text:ar.who})]),h('li',null,[h('span',{text:'Evidence type'}),h('span',{text:ar.ev})]),h('li',null,[h('span',{text:'Typical time'}),h('span',{text:ar.tm})])])])}))]));
+    // Dimension heatmap
+    var hmT=h('table'),hmH=[h('th',{text:'Dimension'})];cases.forEach(function(c){hmH.push(h('th',{text:c.name}))});
+    hmT.appendChild(h('thead',null,[h('tr',null,hmH)]));
+    var hmB=h('tbody');FW_DIM.forEach(function(d){var row=[h('th',{scope:'row',text:d.name,title:d.desc})];cases.forEach(function(c){var lv=d.v[c.slug]||0,lb=lv===2?'Core':lv===1?'Partial':'—';row.push(h('td',{'class':'hm-'+lv,text:lb}))});hmB.appendChild(h('tr',null,row))});hmT.appendChild(hmB);
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Six dimensions of AI capability'}),h('p',{'class':'note',text:'"Core" means it is a central, directly-tested part. "Partial" means it is touched indirectly. A dash means absent.'}),h('div',{'class':'hm'},[hmT]),h('div',{'class':'fw-leg'},[h('span',{html:'<b class="hm-2"></b>Core: directly tested'}),h('span',{html:'<b class="hm-1"></b>Partial: indirect'}),h('span',{html:'<b class="hm-0"></b>Absent'})]),h('ul',{'class':'sc kv',style:'margin-top:16px'},FW_DIM.map(function(d){return h('li',null,[h('span',{text:d.name}),h('span',{text:d.desc})])}))]));
+    // Format matrix
+    var fmT=h('table'),fmH=[h('th',{text:'Format'})];cases.forEach(function(c){fmH.push(h('th',{text:c.name}))});
+    fmT.appendChild(h('thead',null,[h('tr',null,fmH)]));
+    var fmB=h('tbody');FW_FMT.forEach(function(f){var row=[h('th',{scope:'row',text:f[0]})];cases.forEach(function(c){var on=f[1][c.slug]||0;row.push(h('td',{'class':on?'hm-2':'hm-0',text:on?'✓':'—'}))});fmB.appendChild(h('tr',null,row))});fmT.appendChild(fmB);
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Question formats across vendors'}),h('div',{'class':'hm'},[fmT])]));
+    // Knowledge topics bars
+    var mx=cases.length,bd=h('div',{'class':'fw-bars'});FW_TOPICS.forEach(function(t){var i=h('i');i.style.width=(t[1]/mx*100)+'%';bd.appendChild(h('div',{'class':'fw-bar'},[h('span',{text:t[0]}),h('div',{'class':'track'},[i]),h('b',{text:t[1]+' of '+mx})]))});
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Knowledge topics that keep appearing'}),h('p',{'class':'note',text:'How many of the '+mx+' vendors test or ask about each topic.'}),bd]));
+    // What matters
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'What matters for non-technical workers'}),h('div',{'class':'two'},[h('div',{'class':'card'},[h('h3',{text:'What the market converges on'}),h('ul',null,[h('li',{text:'Knowing what AI can and cannot do, and being able to explain it. Tested by 9 of 12 vendors.'}),h('li',{text:'Checking AI output before it reaches someone else: hallucinations, bias, misleading framing. Tested by 11 of 12.'}),h('li',{text:'Writing and improving a prompt to get useful work from an AI tool. Tested by 10 of 12.'}),h('li',{text:'Ethical awareness: privacy, consent, disclosure and knowing when not to use AI. Tested by 8 of 12.'}),h('li',{text:'Applying AI to the actual job, not abstract scenarios. Tested by 8 of 12.'})])]),h('div',{'class':'card'},[h('h3',{text:'What separates the stronger tests'}),h('ul',null,[h('li',{text:'Tasks are anchored in a specific role, not generic AI trivia (Canditech, CodeSignal, Vervoe, Harver, Maki).'}),h('li',{text:'An AI tool is live inside the test, so the assessor sees real prompting behaviour (Canditech, CodeSignal, Vervoe, Bryq).'}),h('li',{text:'Output has planted errors the person must find, classify and fix (Bryq simulation, Canditech, CodeSignal).'}),h('li',{text:'Multiple assessment methods triangulate: SJT plus simulation (Bryq), or quiz plus AI interview (TestGorilla).'}),h('li',{text:'Role-matched levels so the same framework works from admin to leadership (Bryq: Aware, Functional, Advanced).'})])])])]));
+    // Gaps
+    var gaps=['No vendor tests all four layers (knowledge, attitude, judgement, performance) in one validated assessment. Bryq comes closest with its SJT plus live simulation.','Validity evidence is thin everywhere. Only SHL and Codility reference technical manuals, and those cover their legacy products, not their AI tests. Newer vendors (TestGorilla, Bryq, Maki, Harver) cite frameworks (UNESCO, SFIA) but publish no coefficients.','No vendor publishes a standard definition of what AI readiness, literacy, fluency or proficiency means as a measurable construct. Six different terms are used, with significant overlap.','Only four vendors give candidates a live AI tool inside the test: Canditech, CodeSignal, Vervoe and Bryq. The rest test about AI, not with AI.','Development resources in the report are provided only by Aon and SHL. Most vendors stop at a score. No new vendor (TestGorilla, iMocha, Maki, Bryq, Harver) offers candidate development paths.','Candidate feedback is absent or minimal in most products. TestGorilla (AI Fluent badge) and Aon (development report) are the exceptions.','Most AI assessments launched in 2025 or 2026. Long-term data on predictive validity does not exist yet for any of them.'];
+    app.appendChild(h('section',{'class':'block'},[h('h2',{text:'Gaps across the market'}),h('ul',{'class':'fw-gaps'},gaps.map(function(g){return h('li',{text:g})}))]));
+    // Compare link
+    app.appendChild(h('div',{'class':'pager'},[h('a',{href:'#overview',text:'Back to all vendors'})]));
+  }
+  function route(){
+    var s=(location.hash||'').slice(1), c=C[s], fw=s==='framework';
+    app.textContent='';hero.textContent='';shots=[];nav.textContent='';
+    nav.appendChild(h('a',{href:'#overview',text:'All vendors','aria-current':(!c&&!fw)?'page':'false'}));
+    nav.appendChild(h('a',{href:'#framework',text:'Framework','aria-current':fw?'page':'false'}));
+    var sel=h('select',{'class':'jump',id:'jump','aria-label':'Go to a case study'},[h('option',{value:'',text:'Go to a case study ('+cases.length+')'})].concat(cases.map(function(x){var o=h('option',{value:x.slug,text:x.name});if(x===c)o.selected=true;return o})));
+    sel.onchange=function(){location.hash=sel.value||'overview'};nav.appendChild(sel);
+    fw?frameworkPage():c?casePage(c):hub(); window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+
+</body></html>

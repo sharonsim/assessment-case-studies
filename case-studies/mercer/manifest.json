@@ -1,0 +1,786 @@
+[
+ {
+  "file": "interface/01.jpg",
+  "section": "interface",
+  "label": "Welcome and connectivity guidance",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/02.jpg",
+  "section": "interface",
+  "label": "Guidance: do not refresh",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/03.jpg",
+  "section": "interface",
+  "label": "Responses save automatically",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/04.jpg",
+  "section": "interface",
+  "label": "System compatibility check",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/05.jpg",
+  "section": "interface",
+  "label": "Participant registration form",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/06.jpg",
+  "section": "interface",
+  "label": "Section selection: personality inventory",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/07.jpg",
+  "section": "interface",
+  "label": "Section selection: abstract reasoning",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "interface/08.jpg",
+  "section": "interface",
+  "label": "Section selection: prompt engineering",
+  "w": 1500,
+  "h": 881
+ },
+ {
+  "file": "photos/beh-practice-instructions.jpg",
+  "section": "behavioural",
+  "label": "Practice instructions",
+  "w": 1500,
+  "h": 1375
+ },
+ {
+  "file": "photos/beh-practice-q1.jpg",
+  "section": "behavioural",
+  "label": "Practice Q1",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-practice-q2.jpg",
+  "section": "behavioural",
+  "label": "Practice Q2",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-instructions.jpg",
+  "section": "behavioural",
+  "label": "Main instructions",
+  "w": 1500,
+  "h": 1451
+ },
+ {
+  "file": "photos/beh-q01.jpg",
+  "section": "behavioural",
+  "label": "Q1",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q02.jpg",
+  "section": "behavioural",
+  "label": "Q2",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q03.jpg",
+  "section": "behavioural",
+  "label": "Q3",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q04.jpg",
+  "section": "behavioural",
+  "label": "Q4",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q05.jpg",
+  "section": "behavioural",
+  "label": "Q5",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q06.jpg",
+  "section": "behavioural",
+  "label": "Q6",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q07.jpg",
+  "section": "behavioural",
+  "label": "Q7",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q08.jpg",
+  "section": "behavioural",
+  "label": "Q8",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q09.jpg",
+  "section": "behavioural",
+  "label": "Q9",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q10.jpg",
+  "section": "behavioural",
+  "label": "Q10",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q11.jpg",
+  "section": "behavioural",
+  "label": "Q11",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q12.jpg",
+  "section": "behavioural",
+  "label": "Q12",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q13.jpg",
+  "section": "behavioural",
+  "label": "Q13",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q14.jpg",
+  "section": "behavioural",
+  "label": "Q14",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q15.jpg",
+  "section": "behavioural",
+  "label": "Q15",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q16.jpg",
+  "section": "behavioural",
+  "label": "Q16",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q17.jpg",
+  "section": "behavioural",
+  "label": "Q17",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q18.jpg",
+  "section": "behavioural",
+  "label": "Q18",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q19.jpg",
+  "section": "behavioural",
+  "label": "Q19",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q20.jpg",
+  "section": "behavioural",
+  "label": "Q20",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q21.jpg",
+  "section": "behavioural",
+  "label": "Q21",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q22.jpg",
+  "section": "behavioural",
+  "label": "Q22",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q23.jpg",
+  "section": "behavioural",
+  "label": "Q23",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q24.jpg",
+  "section": "behavioural",
+  "label": "Q24",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q25.jpg",
+  "section": "behavioural",
+  "label": "Q25",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q26.jpg",
+  "section": "behavioural",
+  "label": "Q26",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q27.jpg",
+  "section": "behavioural",
+  "label": "Q27",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q28.jpg",
+  "section": "behavioural",
+  "label": "Q28",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q29.jpg",
+  "section": "behavioural",
+  "label": "Q29",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q30.jpg",
+  "section": "behavioural",
+  "label": "Q30",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q31.jpg",
+  "section": "behavioural",
+  "label": "Q31",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q32.jpg",
+  "section": "behavioural",
+  "label": "Q32",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q33.jpg",
+  "section": "behavioural",
+  "label": "Q33",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q34.jpg",
+  "section": "behavioural",
+  "label": "Q34",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q35.jpg",
+  "section": "behavioural",
+  "label": "Q35",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q36.jpg",
+  "section": "behavioural",
+  "label": "Q36",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q37.jpg",
+  "section": "behavioural",
+  "label": "Q37",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q38.jpg",
+  "section": "behavioural",
+  "label": "Q38",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q39.jpg",
+  "section": "behavioural",
+  "label": "Q39",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q40.jpg",
+  "section": "behavioural",
+  "label": "Q40",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q41.jpg",
+  "section": "behavioural",
+  "label": "Q41",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q42.jpg",
+  "section": "behavioural",
+  "label": "Q42",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q43.jpg",
+  "section": "behavioural",
+  "label": "Q43",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q44.jpg",
+  "section": "behavioural",
+  "label": "Q44",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q45.jpg",
+  "section": "behavioural",
+  "label": "Q45",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q46.jpg",
+  "section": "behavioural",
+  "label": "Q46",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q47.jpg",
+  "section": "behavioural",
+  "label": "Q47",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q48.jpg",
+  "section": "behavioural",
+  "label": "Q48",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q49.jpg",
+  "section": "behavioural",
+  "label": "Q49",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/beh-q51.jpg",
+  "section": "behavioural",
+  "label": "Q51",
+  "w": 1500,
+  "h": 788
+ },
+ {
+  "file": "photos/cog-practice-instructions.jpg",
+  "section": "cognitive",
+  "label": "Practice instructions",
+  "w": 1500,
+  "h": 959
+ },
+ {
+  "file": "photos/cog-practice-q1.jpg",
+  "section": "cognitive",
+  "label": "Practice Q1",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q01.jpg",
+  "section": "cognitive",
+  "label": "Q1",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q02.jpg",
+  "section": "cognitive",
+  "label": "Q2",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q03a.jpg",
+  "section": "cognitive",
+  "label": "Q3 (upper options)",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q03b.jpg",
+  "section": "cognitive",
+  "label": "Q3 (lower options)",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q04.jpg",
+  "section": "cognitive",
+  "label": "Q4",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q05.jpg",
+  "section": "cognitive",
+  "label": "Q5",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q06.jpg",
+  "section": "cognitive",
+  "label": "Q6",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q07.jpg",
+  "section": "cognitive",
+  "label": "Q7",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q08.jpg",
+  "section": "cognitive",
+  "label": "Q8",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q09.jpg",
+  "section": "cognitive",
+  "label": "Q9",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q10.jpg",
+  "section": "cognitive",
+  "label": "Q10",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q11.jpg",
+  "section": "cognitive",
+  "label": "Q11",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q12.jpg",
+  "section": "cognitive",
+  "label": "Q12",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q13.jpg",
+  "section": "cognitive",
+  "label": "Q13",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q14.jpg",
+  "section": "cognitive",
+  "label": "Q14",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q15.jpg",
+  "section": "cognitive",
+  "label": "Q15",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q16.jpg",
+  "section": "cognitive",
+  "label": "Q16",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q17.jpg",
+  "section": "cognitive",
+  "label": "Q17",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/cog-q18.jpg",
+  "section": "cognitive",
+  "label": "Q18",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-transition.jpg",
+  "section": "prompt",
+  "label": "Transition into the section",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-practice-instructions.jpg",
+  "section": "prompt",
+  "label": "Practice instructions",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-practice-q1.jpg",
+  "section": "prompt",
+  "label": "Practice Q1",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-practice-q2.jpg",
+  "section": "prompt",
+  "label": "Practice Q2",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q01.jpg",
+  "section": "prompt",
+  "label": "Q1",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q02.jpg",
+  "section": "prompt",
+  "label": "Q2",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q03.jpg",
+  "section": "prompt",
+  "label": "Q3",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q04.jpg",
+  "section": "prompt",
+  "label": "Q4",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q05.jpg",
+  "section": "prompt",
+  "label": "Q5",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q06.jpg",
+  "section": "prompt",
+  "label": "Q6",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q07.jpg",
+  "section": "prompt",
+  "label": "Q7",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q08.jpg",
+  "section": "prompt",
+  "label": "Q8",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q09.jpg",
+  "section": "prompt",
+  "label": "Q9",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q10.jpg",
+  "section": "prompt",
+  "label": "Q10",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q11.jpg",
+  "section": "prompt",
+  "label": "Q11",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "photos/pe-q12.jpg",
+  "section": "prompt",
+  "label": "Q12",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "file": "report/report-p01.jpg",
+  "section": "report",
+  "label": "Sample report, page 1",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p02.jpg",
+  "section": "report",
+  "label": "Sample report, page 2",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p03.jpg",
+  "section": "report",
+  "label": "Sample report, page 3",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p04.jpg",
+  "section": "report",
+  "label": "Sample report, page 4",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p05.jpg",
+  "section": "report",
+  "label": "Sample report, page 5",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p06.jpg",
+  "section": "report",
+  "label": "Sample report, page 6",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p07.jpg",
+  "section": "report",
+  "label": "Sample report, page 7",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p08.jpg",
+  "section": "report",
+  "label": "Sample report, page 8",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p09.jpg",
+  "section": "report",
+  "label": "Sample report, page 9",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p10.jpg",
+  "section": "report",
+  "label": "Sample report, page 10",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p11.jpg",
+  "section": "report",
+  "label": "Sample report, page 11",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p12.jpg",
+  "section": "report",
+  "label": "Sample report, page 12",
+  "w": 1500,
+  "h": 2122
+ },
+ {
+  "file": "report/report-p13.jpg",
+  "section": "report",
+  "label": "Sample report, page 13",
+  "w": 1500,
+  "h": 2122
+ }
+]
